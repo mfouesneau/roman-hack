@@ -380,7 +380,8 @@ def cross_dispersion_centre(
             p0=p0,
             bounds=([0, -half_width / 2, 0.4, -np.inf], [np.inf, half_width / 2, 4.0, np.inf]),
         )
-    except RuntimeError, ValueError:
+    # parenthesized on purpose (and kept so by fmt: skip): parsers older than Python 3.14 read it
+    except (RuntimeError, ValueError):  # fmt: skip
         return float("nan"), float("nan"), float("nan")
     err = float(np.sqrt(cov[1, 1])) if np.isfinite(cov[1, 1]) else float("nan")
     return float(p[1]), err, float(p[2])
