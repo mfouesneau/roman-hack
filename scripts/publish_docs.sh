@@ -4,7 +4,8 @@
 # The pages execute their analysis at build time and read data/ (MAST Level 2 files, catalogues) and
 # products/ (outputs of scripts/build_*.py), which are not in the repository; a GitHub runner cannot render
 # them. So the site is built here, with the data and the precomputed widgets, and only the static result is
-# pushed. The workflow .github/workflows/docs.yml then deploys the gh-pages branch to GitHub Pages.
+# pushed. GitHub Pages serves the gh-pages branch directly (Settings > Pages > Deploy from a branch:
+# gh-pages, / (root)), so the push publishes the site; no workflow is involved.
 #
 # Usage:
 #   scripts/publish_docs.sh            # strict build, then push docs/_site to origin/gh-pages
@@ -43,14 +44,7 @@ fi
 uv run --isolated --no-group editor --group docs ghp-import "${args[@]}" docs/_site
 
 if [[ $push -eq 1 ]]; then
-    echo "Pushed docs/_site (source ${sha}) to origin/gh-pages."
-    # gh-pages holds only the site, so the push does not trigger the workflow: start its deploy job
-    if command -v gh >/dev/null && gh workflow run docs.yml --ref main -f deploy=true; then
-        echo "Started the docs workflow (deploy); follow it with: gh run watch"
-    else
-        echo "Start the deployment: GitHub > Actions > docs > Run workflow (deploy), or" \
-            "gh workflow run docs.yml --ref main -f deploy=true"
-    fi
+    echo "Pushed docs/_site (source ${sha}) to origin/gh-pages; GitHub Pages publishes it in a minute or two."
 else
     echo "Committed docs/_site (source ${sha}) to the local gh-pages branch; not pushed."
 fi
