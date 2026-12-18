@@ -1,0 +1,60 @@
+# Documentation: checks on main, deployment of the gh-pages branch to GitHub Pages.
+#
+# The site cannot be built here: its pages execute the analysis and read data/ and products/, which are
+# not in the repository. It is built locally and pushed to gh-pages with scripts/publish_docs.sh, which then
+# starts this workflow with deploy=true; the deploy job publishes whatever gh-pages holds. (gh-pages holds
+# only the built site, not this file, so a push to it cannot trigger a workflow by itself.)
+#
+# One-time setting: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the gh-pages branch to GitHub Pages"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Lint
+        run: uvx ruff check src scripts tests docs
+      - name: Tests (those needing data/ skip themselves)
+        run: uv run --no-group editor pytest -q
+      - name: Book configuration and links
+        run: uv run --isolated --no-group editor --group docs marimo-book check -b docs/book.yml
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
