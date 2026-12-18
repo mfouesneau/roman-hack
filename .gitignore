@@ -1,0 +1,11 @@
+.agents-workspace/
+AGENTS.md
+/data/
+.venv/
+__pycache__/
+docs/_site/
+docs/_site_src/
+docs/.marimo_book_cache/
+.marimo_book_cache/
+__marimo__/
+uv.lock

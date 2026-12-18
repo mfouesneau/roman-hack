@@ -1,0 +1,75 @@
+[project]
+name = "roman-hack"
+version = "0.1.0"
+description = "Roman hack day 2026 (MPIA): exploration of Roman WFI public data"
+requires-python = ">=3.15"
+# Core: the calibration products (roman_hack.sensitivity, calibration, refdata, synphot, catalogues).
+dependencies = [
+    "astropy>=8.0.3",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyyaml>=6.0",
+    "scipy>=1.18.1",
+]
+
+[project.optional-dependencies]
+# traces and extraction (roman_hack.prism): the JAX optical model of roman_disperser
+prism = [
+    "jax>=0.7",
+    "roman-datamodels>=1.2.0",
+    "roman-disperser @ git+https://github.com/ivastar/roman_disperser@6d19a207f287544c509b3bce92a8e93ca40b3d28",
+]
+# figures (roman_hack.ripple_plots)
+plots = ["matplotlib>=3.11.2"]
+
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "roman_hack"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14", "ty>=0.0.1a20"]
+# the documentation notebooks and data exploration
+notebooks = [
+    "roman-hack[prism,plots]",
+    "altair>=6.4.0",
+    "astrocut>=1.5.1",
+    "astroquery>=0.4.12",
+    "duckdb>=2.0.1",
+    "marimo>=0.24",
+    "pandas>=3.1.2",
+    "photutils>=3.1.1",
+    "plotly>=7.2.0",
+    "pyarrow>=26.0.1",
+    "s3fs>=2026.9.0",
+]
+docs = ["marimo-book[api]"]
+editor = ["marimo>=0.26.1", "marimo-lens"]
+
+[tool.uv]
+# marimo-book pins marimo < 0.26; the editor stack wants the newest marimo.
+# Build docs with `uv run --isolated --no-group editor --group docs ...`; edit with `uvx marimo@latest` or
+# `uv run --no-group docs marimo edit`.
+default-groups = ["dev", "notebooks", "editor"]
+conflicts = [[{ group = "docs" }, { group = "editor" }]]
+# roman-disperser pins pandas<3 but none of the modules we use (optical_model*, paths, hydrate, elements)
+# import pandas; keep the project's pandas 3.
+override-dependencies = ["pandas>=3.1.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY", "D"]
+ignore = ["D105", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"docs/**/*.py" = ["D", "B018", "E501"]

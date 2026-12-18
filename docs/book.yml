@@ -1,0 +1,66 @@
+title: Roman hack day 2026 (MPIA)
+description: Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.
+authors:
+  - name: Roman hack day team (MPIA)
+
+launch_buttons:
+  molab: false
+  github: false
+  download: true
+
+# Notebooks run in the build environment:
+#   uv run --isolated --no-group editor --group docs marimo-book build -b docs/book.yml
+dependencies:
+  mode: env
+
+# Discrete widgets (dropdowns, sliders with steps) are precomputed at build time; no in-browser Python.
+precompute:
+  enabled: true
+  max_seconds_per_page: 600  # the spectra explorer: 50 slider positions at about 7 s each
+
+api_docs:
+  enabled: true
+  packages: [roman_hack]
+  paths: [../src]
+  docstring_style: numpy
+
+toc:
+  - file: index.md
+  - file: recap.py
+    title: "Results recap"
+  - file: products.py
+    title: "Calibration products and how to use them"
+  - file: roman_wfi.py
+    title: "The Roman WFI (overview)"
+  - section: Datasets
+    children:
+      - file: datasets/roman_comm_cat.md
+        title: roman-comm-cat v0.1
+      - file: datasets/roman_comm_cat_cosmos.py
+        title: "COSMOS: first look"
+      - file: datasets/mast_l2_prism_1042.py
+        title: "Prism exposure (program 1042)"
+  - section: Analysis
+    children:
+      - file: analysis/prism_trace_correction.py
+        title: "Prism trace correction, SCA 1 (roman_disperser)"
+      - file: analysis/prism_trace_correction_fpa.py
+        title: "Prism trace correction, all detectors"
+      - file: analysis/prism_stability_1042.py
+        title: "Prism trace stability across exposures"
+      - file: analysis/prism_spectra_1042.py
+        title: "Prism spectra of EDF-N stars"
+      - file: analysis/prism_spectra_explorer.py
+        title: "Prism spectra explorer"
+      - file: analysis/prism_repeats_1042.py
+        title: "Repeat prism spectra across exposures"
+      - file: analysis/prism_calibration_1042.py
+        title: "Empirical prism calibration"
+      - file: analysis/prism_ripple_1042.py
+        title: "Time-dependent prism sensitivity"
+      - file: analysis/prism_ripple_stars_1042.py
+        title: "Drifting ripple, star by star"
+      - file: analysis/cosmos_f158_vs_h.py
+        title: "F158 against UltraVISTA H (COSMOS)"
+      - file: analysis/cosmos_is_star.py
+        title: "How clean is is_star (COSMOS)"
