@@ -582,7 +582,12 @@ def fit_focal_plane(
         coeffs, *_ = np.linalg.lstsq(design[keep], s[keep], rcond=None)
         res = s - design @ coeffs
         scatter = float(1.4826 * np.median(np.abs(res[keep])))
-        keep = np.isfinite(s) & (np.abs(res) < clip * scatter)
+        if not scatter > 0:
+            break  # exact fit (noise-free input): nothing to clip, and a zero threshold would drop every star
+        new_keep = np.isfinite(s) & (np.abs(res) <= clip * scatter)
+        if new_keep.sum() < len(terms):
+            break  # clipping would leave too few stars to determine the terms
+        keep = new_keep
     delta = np.zeros(shape)
     for (i, j), c in zip(terms, coeffs, strict=True):
         delta[i, j] = c

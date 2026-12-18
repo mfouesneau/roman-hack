@@ -129,3 +129,25 @@ def test_focal_plane_correction_round_trip(tmp_path):
     other.write_text(MODEL.read_text() + "\n# changed\n")
     with pytest.raises(ValueError):
         back.apply(other, "x.yaml")
+
+
+def test_fit_focal_plane_exact_fit_keeps_all_stars():
+    # noise-free shifts that the fit reproduces exactly (zero residuals, whatever the BLAS): the robust
+    # scatter is 0, and clipping against a zero threshold used to drop every star and return zero coefficients
+    rng = np.random.default_rng(0)
+    xi, eta = rng.uniform(-0.3, 0.3, (2, 50))
+    d, res, scatter, keep = pc.fit_focal_plane(xi, eta, np.full(50, 16.0), +1, 64.0, order=0)
+    assert d[0, 0] == 0.25
+    assert keep.all()
+    assert scatter == 0.0
+
+
+def test_fit_focal_plane_still_clips_outliers():
+    rng = np.random.default_rng(1)
+    xi, eta = rng.uniform(-0.3, 0.3, (2, 200))
+    shift = 10.0 + rng.normal(0.0, 0.1, 200)
+    shift[:5] += 50.0  # five stars with a wrong measurement
+    d, res, scatter, keep = pc.fit_focal_plane(xi, eta, shift, +1, 100.0, order=1)
+    assert not keep[:5].any()
+    assert keep[5:].mean() > 0.95
+    assert abs(d[0, 0] - 0.1) < 1e-3

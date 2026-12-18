@@ -8,6 +8,5 @@ docs/_site_src/
 docs/.marimo_book_cache/
 .marimo_book_cache/
 __marimo__/
-uv.lock
 products/
 docs/marimo_book_precompute*.py
