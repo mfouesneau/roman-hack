@@ -1,0 +1,155 @@
+prism_sensitivity_ripple:
+  description: 'Time-dependent ripple of the prism sensitivity shape, relative to
+    the shape correction K of prism_calibration_1042.yaml: K_t(lambda) = K(lambda)
+    * (1 + A cos(2 pi D / lambda + phi)), renormalised to a mean of 1 over 1.0-1.6
+    um. Interpolate A and phi (unwrapped) linearly in MJD between blocks of the same
+    segment (roman_hack.calibration.interpolate_ripple), never across a removal of
+    the ice; measured on detectors 1, 7, 9, 16, 18 together, whose phases advance
+    at different rates. Undated decontaminations may also reset the ripple.'
+  path_difference_um: 2.35
+  fit_band_um:
+  - 0.85
+  - 1.72
+  ice_removals:
+  - mjd: 61364.0
+    event: WFI dryout starts (2026-11-20)
+    source: https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations
+  blocks:
+  - block: r0104201001
+    mjd: 61337.01938
+    segment: 0
+    amplitude: 0.01255
+    phase_rad: -1.0589
+  - block: r0104201002
+    mjd: 61340.26502
+    segment: 0
+    amplitude: 0.0115
+    phase_rad: -0.4205
+  - block: r0104202001
+    mjd: 61344.93659
+    segment: 0
+    amplitude: 0.01192
+    phase_rad: 1.1154
+  - block: r0104202002
+    mjd: 61350.08882
+    segment: 0
+    amplitude: 0.01549
+    phase_rad: 1.4062
+  - block: r0104203002
+    mjd: 61350.66184
+    segment: 0
+    amplitude: 0.01432
+    phase_rad: 1.3872
+  - block: r0104204002
+    mjd: 61355.95472
+    segment: 0
+    amplitude: 0.01353
+    phase_rad: 1.951
+  - block: r0104205001
+    mjd: 61359.39493
+    segment: 0
+    amplitude: 0.0193
+    phase_rad: 2.6663
+  - block: r0104205002
+    mjd: 61362.8632
+    segment: 0
+    amplitude: 0.0192
+    phase_rad: 2.8372
+  - block: r0104206003
+    mjd: 61374.95807
+    segment: 1
+    amplitude: 0.02197
+    phase_rad: -1.6718
+  validation:
+    blocks_predictable: 8
+    median_rms_heldout_K_predictable: 0.01023
+    median_rms_heldout_K: 0.01024
+    median_rms_heldout_ripple_interpolated: 0.00533
+    median_rms_heldout_ripple_same_block: 0.0047
+  detectors:
+    description: 'Per-detector model on segment 0: A_d(t) = scale * A(t), phi_d(t)
+      = phi(t) + offset_rad + drift_rad_per_day * (MJD - reference_mjd), with A(t),
+      phi(t) interpolated from the blocks above. Fitted to all stars of each detector
+      (1-18).'
+    reference_mjd: 61337.01938
+    parameters:
+    - sca: 1
+      scale: 1.0935
+      offset_rad: 0.2651
+      drift_rad_per_day: -0.00161
+    - sca: 2
+      scale: 1.6683
+      offset_rad: -0.0713
+      drift_rad_per_day: -0.04807
+    - sca: 3
+      scale: 1.2854
+      offset_rad: -0.4362
+      drift_rad_per_day: -0.04552
+    - sca: 4
+      scale: 1.3345
+      offset_rad: -0.315
+      drift_rad_per_day: -0.0196
+    - sca: 5
+      scale: 1.2263
+      offset_rad: -0.3621
+      drift_rad_per_day: -0.01969
+    - sca: 6
+      scale: 1.5292
+      offset_rad: -0.2494
+      drift_rad_per_day: -0.06474
+    - sca: 7
+      scale: 1.171
+      offset_rad: -0.0006
+      drift_rad_per_day: -0.02575
+    - sca: 8
+      scale: 1.1313
+      offset_rad: -0.4241
+      drift_rad_per_day: -0.01709
+    - sca: 9
+      scale: 1.2128
+      offset_rad: -0.212
+      drift_rad_per_day: -0.04754
+    - sca: 10
+      scale: 1.4146
+      offset_rad: 0.1202
+      drift_rad_per_day: -0.0441
+    - sca: 11
+      scale: 1.1681
+      offset_rad: -0.4662
+      drift_rad_per_day: -0.0346
+    - sca: 12
+      scale: 1.3738
+      offset_rad: 0.4681
+      drift_rad_per_day: -0.07359
+    - sca: 13
+      scale: 1.3494
+      offset_rad: -0.5504
+      drift_rad_per_day: -0.03012
+    - sca: 14
+      scale: 1.6425
+      offset_rad: -0.1123
+      drift_rad_per_day: -0.04944
+    - sca: 15
+      scale: 1.0522
+      offset_rad: -0.5854
+      drift_rad_per_day: -0.04368
+    - sca: 16
+      scale: 0.937
+      offset_rad: -0.6153
+      drift_rad_per_day: -0.02219
+    - sca: 17
+      scale: 0.9473
+      offset_rad: -0.5292
+      drift_rad_per_day: -0.01186
+    - sca: 18
+      scale: 1.2647
+      offset_rad: 0.6009
+      drift_rad_per_day: -0.01241
+    validation:
+      detector_blocks: 144
+      median_rms_K: 0.00986
+      median_rms_common: 0.00763
+      median_rms_offset: 0.00647
+      median_rms_drift: 0.00575
+      median_noise_floor: 0.00404
+  code: scripts/build_prism_ripple.py

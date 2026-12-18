@@ -1,0 +1,2701 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.">
+      
+      
+      
+      
+        <link rel="prev" href="../prism_calibration_1042/">
+      
+      
+        <link rel="next" href="../prism_ripple_stars_1042/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Time-dependent prism sensitivity - Roman hack day 2026 (MPIA)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=0.1.48">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-time-dependent-prism-sensitivity-a-drifting-ripple" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-header__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Roman hack day 2026 (MPIA)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Time-dependent prism sensitivity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-nav__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Roman hack day 2026 (MPIA)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roman hack day 2026 (MPIA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results recap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration products and how to use them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roman_wfi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat_cosmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSMOS: first look
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/mast_l2_prism_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism exposure (program 1042)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_trace_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, SCA 1 (roman_disperser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_trace_correction_fpa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_stability_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace stability across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra of EDF-N stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_repeats_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeat prism spectra across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_calibration_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-inputs-and-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Inputs and notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-to-expect-signatures-of-a-changing-instrument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What to expect: signatures of a changing instrument
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measured-the-block-differences-are-a-ripple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Measured: the block differences are a ripple
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-ripple-drifts-with-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The ripple drifts with time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparison-with-the-expected-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Comparison with the expected signatures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-a-time-dependent-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. A time-dependent calibration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. A time-dependent calibration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-one-star-through-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 One star through time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-every-detector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Every detector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-sensitivity-files-time-averaged-and-per-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Sensitivity files: time-averaged and per block
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-per-exposure-flux-term-follows-the-pointing-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The per-exposure flux term follows the pointing pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-is-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What is left
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_ripple_stars_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drifting ripple, star by star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_f158_vs_h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F158 against UltraVISTA H (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_is_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How clean is is_star (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/roman_hack/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman_hack
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    roman_hack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalogues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/disperser_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    disperser_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/photometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    photometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism_correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/repeats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    repeats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/ripple_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ripple_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/spectra_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spectra_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/synphot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    synphot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-inputs-and-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Inputs and notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-to-expect-signatures-of-a-changing-instrument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What to expect: signatures of a changing instrument
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measured-the-block-differences-are-a-ripple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Measured: the block differences are a ripple
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-ripple-drifts-with-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The ripple drifts with time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparison-with-the-expected-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Comparison with the expected signatures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-a-time-dependent-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. A time-dependent calibration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. A time-dependent calibration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-one-star-through-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 One star through time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-every-detector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Every detector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-sensitivity-files-time-averaged-and-per-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Sensitivity files: time-averaged and per block
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-per-exposure-flux-term-follows-the-pointing-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The per-exposure flux term follows the pointing pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-is-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What is left
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Roman hack day 2026 (MPIA)
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../prism_trace_correction/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Analysis
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="a-time-dependent-prism-sensitivity-a-drifting-ripple">A time-dependent prism sensitivity: a drifting ripple<a class="headerlink" href="#a-time-dependent-prism-sensitivity-a-drifting-ripple" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">BLUF / TL;DR</p>
+<ul>
+<li><strong>The change of the prism sensitivity shape between observing blocks is a ripple.</strong> Each block's shape
+  correction <span class="arithmatex">\(K_b\)</span>, divided by the time-averaged one <span class="arithmatex">\(K\)</span>, is a sinusoid in <span class="arithmatex">\(1/\lambda\)</span> with one period for
+  all blocks (<span class="arithmatex">\(D = 2.35\)</span> µm), which explains 73–94 %
+  of the difference.</li>
+<li><strong>It drifts with time.</strong> Over the 26 days before the WFI dryout of 20 November 2026
+  its phase advances by 223° (the crests move to longer wavelengths) and its
+  amplitude grows from 1.1 to 1.9 %, at a different rate on each detector.
+  The one block after the dryout is back near the starting phase.</li>
+<li><strong>This is the signature expected from the documented ice film.</strong> The data come from program 1042,
+  designed to monitor ice building up on the WFI detectors; STScI reports a thin ice film on all detectors,
+  kept below 300 nm and removed by decontaminations and dryouts. Ice on an anti-reflection-coated detector
+  produces interference fringes that move as the ice grows, as seen on Euclid's NISP detectors. We
+  do not attempt a quantitative model of the ice on the coating stack.</li>
+<li><strong>It works as a calibration, within one ice-accumulation period.</strong> Amplitude and phase interpolated in
+  time from the other blocks predict the held-out stars of a block to 0.53 % (median), against
+  1.02 % with <span class="arithmatex">\(K\)</span> alone. They cannot be carried across a removal of the ice. Parameters are in
+  <a href="../../data/roman_disperser/prism_ripple_1042.yaml"><code>prism_ripple_1042.yaml</code></a>.</li>
+<li><strong>It holds on all 18 detectors, each with its own phase.</strong> On the 13 detectors not used to build it, the
+  common ripple lowers the block-to-block departure from 1.00 to
+  0.82 % (median, block left out); a per-detector amplitude scale, phase offset
+  and phase drift bring it to 0.59 %, against a noise floor of
+  0.43 % (Section 6.2).</li>
+<li><strong>The per-exposure flux term follows the pointing pattern</strong>: 1.1 % scatter in the
+  passes whose exposures spread over 0.7°, 0.35 % in those with a small
+  dither (less than a detector width). The Level 2 files have no flat field applied.</li>
+</ul>
+<p>The references are at the end of the page.</p>
+</div>
+<h2 id="1-inputs-and-notation">1. Inputs and notation<a class="headerlink" href="#1-inputs-and-notation" title="Permanent link">&para;</a></h2>
+<p>This page continues the <a href="../prism_calibration_1042/">empirical calibration</a>, whose Section 5.6 found that
+the sensitivity shape changes between observing blocks.</p>
+<p><strong>The program.</strong> The data are Roman commissioning program 1042,
+<a href="https://www.stsci.edu/roman-program-info/program/?program=1042"><em>CAR-192 Ice Characterization – Trending WSM (Prism)</em></a> (<a href="https://www.stsci.edu/roman-program-info/program/?program=1042">STScI 2026a</a>). Its abstract states that it
+"aims to monitor and characterize the ice build up on the WFI detectors using spectroscopic observations",
+by "periodic spectroscopic measurements of a set of reference stars which can be compared against the
+baseline to quantify the throughput variations introduced due to ice accumulation (if present)". A
+baseline visit takes prism exposures at 22 dithered positions, repeat visits at 4.</p>
+<p><strong>The ice.</strong> STScI's notes on the commissioning data (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">Commissioning Data Considerations</a>, <a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a>) state that "All WFI commissioning data are affected by a thin film of ice on the detectors", whose
+thickness "increases with time since the most recent removal of ice from the WFI focal plane". Periodic
+decontaminations, which warm the focal plane, kept the ice "from exceeding a thickness of 300 nm on any
+detector" (their dates are not given). Dryouts are longer: they warm several telescope components to
+remove "a fraction of the ice from the WFI instrument enclosure". Two were made, "one at the beginning of
+commissioning" and one "starting on November 20, 2026", day 27 of our observations,
+between the last two blocks. In imaging, "throughput changes by a few percent over the course of approximately one month", up to
+10–15 % in the bluest filters.</p>
+<p>Ice changes a detector's sensitivity mostly through interference, not absorption: it adds a layer to the
+anti-reflection coating of the detector, so the fraction of light that enters it oscillates with
+wavelength, and the oscillation moves as the ice grows (Figure 1a; Section 2 gives the physics). Figure 1b
+shows, ahead of Sections 3 and 4, what this page measures: a ripple whose crests move between observing
+blocks.</p>
+<div class="marimo-book-output"><img src="../../assets/img/bfe7ee5c370c4522b26c7c5b68a5fe284f7e9ab247d54d174ec15617bab298d2.webp" loading="lazy" decoding="async" width="1600" height="602" /></div>
+
+<p><em>Figure 1. How ice changes the sensitivity. (a) Schematic, not to scale: light reflected at the top of the
+ice film, at the interfaces of the anti-reflection coating and at the detector surface interferes, so the
+fraction of light detected oscillates with wavelength; the thicker the ice, the longer the optical path and
+the further the pattern shifts. (b) The ripple fitted to the data (Section 3), relative to the
+time-averaged sensitivity, in the first block, a middle one and the last one before the dryout (solid),
+and in the block after it (dashed). The dots follow one crest from day 0 to day 26.</em></p>
+<p>The inputs and notation:</p>
+<ul>
+<li>The repeat spectra of the <a href="../prism_repeats_1042/">repeat-spectra page</a>: stars on detectors 1, 7, 9, 16
+  and 18, observed in up to 90 exposures of program 1042 over 38 days, each with an IRTF template fit.</li>
+<li>An <strong>observing block</strong> <span class="arithmatex">\(b\)</span>: consecutive exposures sharing the first 11 characters of their name
+  (9 blocks). Every exposure has its own pointing. In the passes ending in <code>001</code> (22 exposures) the pointings
+  spread over several detector widths; in those ending in <code>002</code> and <code>003</code> (4 exposures) they form a small
+  dither, smaller than one detector.</li>
+</ul>
+<p>This page builds its quantities in six steps; the first five are those of the calibration page.</p>
+<ol>
+<li>
+<p><strong>One spectrum.</strong> For a spectrum <span class="arithmatex">\(s\)</span> (star <span class="arithmatex">\(i\)</span> in exposure <span class="arithmatex">\(k\)</span> on detector <span class="arithmatex">\(d\)</span>), extracted with the
+   pre-flight sensitivity, divide its flux <span class="arithmatex">\(f_s\)</span> by the aperture fraction <span class="arithmatex">\(A_d\)</span> and by its best-fitting
+   IRTF template <span class="arithmatex">\(T_s\)</span>, and normalise to a mean of 1 over 1.0–1.6 µm:</p>
+<div class="arithmatex">\[
+r_s(\lambda) = \frac{f_s(\lambda)}{A_d(\lambda)\,T_s(\lambda)} \Big/
+\left\langle \frac{f_s}{A_d\,T_s} \right\rangle_{1.0-1.6\,\mu\mathrm{m}}.
+\]</div>
+<p><span class="arithmatex">\(r_s\)</span> is what is left of the spectrum after the star itself is divided out: the error of the
+pre-flight sensitivity shape, plus noise and template mismatch. Figure 9 of the
+<a href="../prism_calibration_1042/">calibration page</a> shows this step on one spectrum, and its Figure 11 the
+resulting <span class="arithmatex">\(K\)</span> (step 3) with its uncertainty.
+2. <strong>Two halves of the stars.</strong> The stars are split in two by a hash of their identifier: a <strong>training</strong>
+   half <span class="arithmatex">\(\mathcal{T}\)</span> and a <strong>held-out</strong> half <span class="arithmatex">\(\mathcal{H}\)</span>. All spectra of one star fall in the same
+   half. Corrections are built from <span class="arithmatex">\(\mathcal{T}\)</span> only; <span class="arithmatex">\(\mathcal{H}\)</span> only tests them.
+3. <strong>The time-averaged correction</strong> <span class="arithmatex">\(K\)</span>: the median of <span class="arithmatex">\(r_s\)</span> over the training spectra of <strong>all 9
+   blocks</strong>, <span class="arithmatex">\(K(\lambda) = \operatorname{median}_{s \in \mathcal{T}}\, r_s(\lambda)\)</span> (lightly
+   smoothed). This is the shape correction delivered by the calibration page.
+4. <strong>One block's correction</strong> <span class="arithmatex">\(K_b\)</span>: the same median, but over the training spectra taken <strong>during block
+   <span class="arithmatex">\(b\)</span> only</strong>, <span class="arithmatex">\(K_b(\lambda) = \operatorname{median}_{s \in \mathcal{T},\, k \in b}\, r_s(\lambda)\)</span>.
+   <span class="arithmatex">\(K\)</span> and <span class="arithmatex">\(K_b\)</span> differ only in which exposures enter the median: all of them, or one block's. If the
+   instrument did not change, every <span class="arithmatex">\(K_b\)</span> would equal <span class="arithmatex">\(K\)</span> to within noise; <span class="arithmatex">\(K_b/K\)</span> measures how block <span class="arithmatex">\(b\)</span>
+   departs from the average. This page studies <span class="arithmatex">\(K_b/K\)</span>.
+5. <strong>The test.</strong> For the held-out stars of block <span class="arithmatex">\(b\)</span>, the median of <span class="arithmatex">\(r_s/K\)</span> (or of <span class="arithmatex">\(r_s\)</span> divided by any
+   other correction) should be flat at 1; its rms about 1 between 0.85 and 1.72 µm is the "shape residual"
+   of Figure 5.</p>
+</li>
+<li>
+<p><strong>The ripple</strong> (this page): each <span class="arithmatex">\(K_b/K\)</span> is fitted between 0.85 and 1.72 µm with
+   <span class="arithmatex">\(R(\lambda) = 1 + A\cos(2\pi D/\lambda + \phi)\)</span>: amplitude <span class="arithmatex">\(A\)</span>, phase <span class="arithmatex">\(\phi\)</span>, and a path difference
+   <span class="arithmatex">\(D\)</span> in µm common to all blocks (one period every <span class="arithmatex">\(\Delta(1/\lambda) = 1/D\)</span>). The time-dependent
+   correction of Section 6 is <span class="arithmatex">\(K \times R\)</span>, with <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span> interpolated to the date.</p>
+</li>
+</ol>
+<p><strong>Which stars are used where.</strong> Everything that is <em>fitted</em> (<span class="arithmatex">\(K\)</span>, <span class="arithmatex">\(K_b\)</span>, the ripple's <span class="arithmatex">\(D\)</span>, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span>)
+uses the training stars only. Sections 3 to 5 describe those fits, so their numbers (the fraction of <span class="arithmatex">\(K_b/K\)</span>
+the ripple explains, the phases) are measured on the same stars they were fitted to: a best case. Every
+<em>test</em> uses the held-out stars: applied without refitting to the held-out stars of the same block, the
+ripple explains 72–92 % of their <span class="arithmatex">\(K_b/K\)</span>
+(against 73–94 % on the training stars), and the
+calibration test of Section 6 and the star of Section 6.1 are held out too.</p>
+<h2 id="2-what-to-expect-signatures-of-a-changing-instrument">2. What to expect: signatures of a changing instrument<a class="headerlink" href="#2-what-to-expect-signatures-of-a-changing-instrument" title="Permanent link">&para;</a></h2>
+<p>Before measuring, what would each possible change between blocks do to <span class="arithmatex">\(K_b/K\)</span>? The ratio is normalised
+over 1.0–1.6 µm, so only changes of <em>shape</em> remain. Figure 2 simulates four of them, each at three epochs
+(light to dark).</p>
+<ul>
+<li><strong>(a) Grey throughput loss</strong>, for example a deposit that scatters light equally at all wavelengths: removed
+  by the normalisation. It changes the flux scale, not the shape.</li>
+<li><strong>(b) Absorption by a deposit.</strong> Water ice absorbs at fixed wavelengths. In the prism range its bands lie
+  near 1.04, 1.25 and 1.5 µm, with a component near 1.65 µm that is strong and sharp in crystalline ice and
+  weak in amorphous ice (<a href="https://doi.org/10.1016/j.icarus.2008.04.008">Mastrapa et al. 2008</a>); a stronger band at 2.0 µm lies beyond the prism range. The
+  1.5 µm complex is by far the strongest: the imaginary part of the refractive index, which sets the
+  absorption (the intensity drops by a factor <span class="arithmatex">\(e\)</span> over a path <span class="arithmatex">\(\lambda/4\pi k\)</span>), is <span class="arithmatex">\(k \approx 5.5\times10^{-4}\)</span> at
+  1.49 µm, against <span class="arithmatex">\(1.3\times10^{-5}\)</span> at 1.25 µm and <span class="arithmatex">\(2\times10^{-6}\)</span> at 1.04 µm (<a href="https://doi.org/10.1029/2007JD009744">Warren &amp; Brandt 2008</a>,
+  crystalline ice near 266 K; amorphous ice has comparable or weaker bands, <a href="https://doi.org/10.1016/j.icarus.2008.04.008">Mastrapa et al. 2008</a>). A film of
+  thickness <span class="arithmatex">\(d\)</span> absorbs a fraction <span class="arithmatex">\(\approx 4\pi k d/\lambda\)</span>: 0.5 % at the 1.5 µm peak
+  for 1 µm of ice, 0.14 % for the 300 nm that STScI allows. A thicker deposit deepens the
+  dips, but they <strong>stay at the same wavelengths</strong>.</li>
+<li><strong>(c) Interference in a thin transparent layer.</strong> Light reflected at the top and at the bottom of a layer
+  of thickness <span class="arithmatex">\(d\)</span> and refractive index <span class="arithmatex">\(n\)</span> interferes. At normal incidence the reflectance and transmission
+  oscillate with <span class="arithmatex">\(\cos(4\pi n d/\lambda)\)</span> (<a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999, Section 1.6.4</a>): a <strong>sinusoid in <span class="arithmatex">\(1/\lambda\)</span></strong>,
+  with one period every <span class="arithmatex">\(\Delta(1/\lambda) = 1/(2nd)\)</span> and an amplitude set by the index contrasts. The
+  extrema sit at <span class="arithmatex">\(2nd = m\lambda\)</span> (<span class="arithmatex">\(m\)</span> an integer, shifted by the phases of the reflections), so as the layer
+  grows each crest <strong>moves to longer wavelengths</strong> and the period in <span class="arithmatex">\(1/\lambda\)</span> shortens. Ice has
+  <span class="arithmatex">\(n \approx 1.29\)</span>–1.30 in this range when crystalline (<a href="https://doi.org/10.1029/2007JD009744">Warren &amp; Brandt 2008</a>) and less when deposited as
+  porous amorphous ice at low temperature (1.05 to 1.29 depending on the deposition angle; <a href="https://doi.org/10.1063/1.1525805">Dohnálek et al. 2003</a>).
+  An anti-reflection (AR) coating uses this effect on purpose: a stack of thin layers whose thicknesses and
+  indices make the reflections at their interfaces largely cancel over the design band, so that more light enters the detector
+  (<a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999, Section 1.6</a>). The WFI detectors carry such a coating, which "functions
+  analogously to an interference filter" (<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">Mosby et al. 2020, Section 2.2</a>); ice deposits on its top layer and so adds a layer to that
+  interference stack (<a href="https://arxiv.org/abs/2612.19240">Terry et al. 2026, Section 4.2</a>). Euclid sees this effect on its near-infrared detectors: signal
+  modulations "that can only be explained by interference fringes", detector-dependent "because of the
+  individual AR coating stacks and differential ice-deposition rates", with "a sinusoidal shape" that evolves
+  as the ice grows (<a href="https://arxiv.org/abs/2611.16548">Euclid Collaboration: Schirmer et al. 2026</a>; see also <a href="https://doi.org/10.1051/0004-6361/201629272">Gaia Collaboration: Prusti et al. 2016</a> and <a href="https://doi.org/10.1051/0004-6361/202346635">Euclid Collaboration: Schirmer et al. 2023</a> for ice on cold telescope optics). In the simulation a
+  single layer of index 1.29 on a surface of index 1.8 grows from 0.80 to 0.90 µm; the numbers are only
+  illustrative.</li>
+<li><strong>(d) A shift of the wavelength scale</strong>, for example a trace offset along the dispersion: the ratio
+  becomes <span class="arithmatex">\(K(\lambda + \delta\lambda)/K(\lambda)\)</span>, the derivative of the structure already in <span class="arithmatex">\(K\)</span>. It is
+  fixed to <span class="arithmatex">\(K\)</span>'s own features and changes sign with the shift.</li>
+</ul>
+<p>A fifth candidate, a change of the extraction aperture (the width of the trace), changes the shape smoothly
+with wavelength; the <a href="../prism_calibration_1042/">calibration page</a> measures the aperture per detector and
+exposure (its Sections 3 and 4.3).</p>
+<div class="marimo-book-output"><img src="../../assets/img/64f0f5c91783ae020171a297251e9c8ec3d05bae7f5610d181a0e519a832d1bb.webp" loading="lazy" decoding="async" width="1600" height="889" /></div>
+
+<p><em>Figure 2. Expected signatures in <span class="arithmatex">\(K_b/K\)</span> of four changes between epochs (light: first, dark: last).
+(a) and (d) use the measured <span class="arithmatex">\(K\)</span> and simple factors; (b) is schematic: the band positions are those of water
+ice (<a href="https://doi.org/10.1016/j.icarus.2008.04.008">Mastrapa et al. 2008</a>), the depths exaggerated for visibility; (c) is computed for a single transparent
+layer of index 1.29 on a surface of index 1.8 (<a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999</a>), and shown on a wider vertical scale (±10 %
+instead of ±3 %): its amplitude depends on the index contrasts, which are not known here. We chose its
+thickness to give about the measured period; it is thicker than the ≤300 nm of ice STScI allows, because in the
+instrument the period comes mostly from the anti-reflection stack under the ice (Section 5). Only (b) and (c) produce structure that changes steadily with the thickness of a deposit, and they
+are easy to tell apart: dips that deepen in place, or a ripple that moves.</em></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Signature in <span class="arithmatex">\(K_b/K\)</span></th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grey throughput</td>
+<td>none (flux scale only)</td>
+<td>per-exposure flux term, Section 7</td>
+</tr>
+<tr>
+<td>absorbing deposit (ice)</td>
+<td>dips at 1.04, 1.25, <strong>1.5</strong> (and 1.65) µm that deepen, fixed in wavelength; ≲0.15 % for 300 nm of ice</td>
+<td>look for a 1.5 µm dip growing with time</td>
+</tr>
+<tr>
+<td>thin transparent layer (ice on the AR coating)</td>
+<td>sinusoid in <span class="arithmatex">\(1/\lambda\)</span>; crests move to longer λ as it grows; for a single layer the period also shortens</td>
+<td>fit a sinusoid; follow phase and period in time</td>
+</tr>
+<tr>
+<td>wavelength-scale shift</td>
+<td>derivative of <span class="arithmatex">\(K\)</span>'s features</td>
+<td>fit a shift and a stretch of <span class="arithmatex">\(K\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-measured-the-block-differences-are-a-ripple">3. Measured: the block differences are a ripple<a class="headerlink" href="#3-measured-the-block-differences-are-a-ripple" title="Permanent link">&para;</a></h2>
+<p>Figure 3 shows <span class="arithmatex">\(K_b/K\)</span> for the 9 blocks with the fitted ripple. There is no dip at 1.5 µm growing with time:
+the curves oscillate, about one and a half periods across the range, with crests whose position changes from
+block to block. One sinusoid in <span class="arithmatex">\(1/\lambda\)</span> with a path difference common to all blocks,
+<span class="arithmatex">\(D = 2.35\)</span> µm, explains 73–94 % of each
+block's difference on the training stars it was fitted to, and
+72–92 % on the held-out stars of the same block
+(no refit).</p>
+<div class="marimo-book-output"><img src="../../assets/img/0b453f76f42bc5a1d31e033bfe85b4028e87653b5942549f8a00835ca27977a5.webp" loading="lazy" decoding="async" width="1600" height="1203" /></div>
+
+<p><em>Figure 3. Shape ratio of each observing block (training stars) divided by the mean correction <span class="arithmatex">\(K\)</span>, from the
+first block (top) to the last (bottom), with the fitted ripple (dashed). Each block's crests sit at
+different wavelengths; there is no fixed 1.5 µm dip.</em></p>
+<h2 id="4-the-ripple-drifts-with-time">4. The ripple drifts with time<a class="headerlink" href="#4-the-ripple-drifts-with-time" title="Permanent link">&para;</a></h2>
+<p>Figure 4 follows the phase and amplitude. Four facts:</p>
+<ul>
+<li><strong>Before the dryout the phase advances steadily</strong>, by 223° in
+  26 days (blocks 01001 to 05002): the crests move to longer wavelengths,
+  as for a growing layer (Figure 2c). The amplitude grows from 1.1 to 1.9 %.</li>
+<li><strong>Within a block it does not change</strong>: the exposures of detector 1 scatter by 6°
+  (median) about their block. The change happens between blocks, days apart.</li>
+<li><strong>Each detector drifts at its own rate</strong>: detectors 1 and 18 fastest, 9 and 16 slowest. The cause is
+  local to the detectors (or to the light path of each), not one shared optic such as the prism. Euclid
+  reports the same for its ice fringes (<a href="https://arxiv.org/abs/2611.16548">Euclid Collaboration: Schirmer et al. 2026</a>).</li>
+<li><strong>After the dryout the phase is back near its start</strong>: -96° in block
+  06003 (-111 to -92° over the five detectors), against
+  -61° in the first block (-85 to -49°), as if the
+  ice had been removed and the ripple had started again. Its amplitude, 2.2 %, is not back to
+  the start.</li>
+</ul>
+<p>A caveat: the phase is known modulo 360°. Within a period we unwrap it by taking the smaller step between
+consecutive blocks, which assumes that no ice was removed between them. STScI reports decontaminations
+without dates; one between two blocks would appear as a step back, and none is seen before the dryout.</p>
+<div class="marimo-book-output"><img src="../../assets/img/16419b4469dfb600c71bfcc2fd8d00de832328c42cda52ba93cdbca8d379d114.webp" loading="lazy" decoding="async" width="1600" height="600" /></div>
+
+<p><em>Figure 4. Left: phase of the ripple per observing block on each detector with repeat spectra (lines), and
+per exposure of detector 1 (small dots). Right: amplitude. Each detector's curve is measured from all its
+stars of the block; <span class="arithmatex">\(D\)</span> is held at the common value. Dashed: start of the WFI dryout on 20 November 2026
+(<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a>); lines are not drawn across it.</em></p>
+<h2 id="5-comparison-with-the-expected-signatures">5. Comparison with the expected signatures<a class="headerlink" href="#5-comparison-with-the-expected-signatures" title="Permanent link">&para;</a></h2>
+<p>Each candidate fitted to the 9 block curves of Figure 3 (fraction of each block's difference explained):</p>
+<table>
+<thead>
+<tr>
+<th>Expected signature</th>
+<th>Fit</th>
+<th>Seen?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b) absorption dips at fixed wavelengths</td>
+<td>ice-band profile of Figure 2b, free depth: 0–24 %</td>
+<td><strong>No.</strong> No dip at 1.5 µm grows with time; the structure moves. As expected for ≤300 nm of ice (≲0.14 %).</td>
+</tr>
+<tr>
+<td>(d) wavelength shift</td>
+<td>shift and stretch of <span class="arithmatex">\(K\)</span>: 3–29 %</td>
+<td><strong>No.</strong></td>
+</tr>
+<tr>
+<td>(c) a sinusoid in <span class="arithmatex">\(1/\lambda\)</span></td>
+<td>ripple, common <span class="arithmatex">\(D\)</span>: 73–94 %</td>
+<td><strong>Yes.</strong></td>
+</tr>
+<tr>
+<td>(c) crests moving to longer λ as the layer grows</td>
+<td>phase in time (Figure 4)</td>
+<td><strong>Yes</strong>, steadily, at detector-dependent rates, and reset by the dryout.</td>
+</tr>
+<tr>
+<td>(c) for a single layer, a period that shortens (<span class="arithmatex">\(D\)</span> grows)</td>
+<td><span class="arithmatex">\(D\)</span> fitted to each block alone: 2.12–2.58 µm</td>
+<td><strong>No trend.</strong> A single layer would need <span class="arithmatex">\(D\)</span> to grow by about 0.7 µm.</td>
+</tr>
+</tbody>
+</table>
+<p>The shape of the change, the direction of its drift, its detector dependence and its reset at the dryout
+are what interference in a growing ice film on the detectors produces: what Euclid measured on its NISP
+detectors (<a href="https://arxiv.org/abs/2611.16548">Euclid Collaboration: Schirmer et al. 2026</a>), and what STScI (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a>) and <a href="https://arxiv.org/abs/2612.19240">Terry et al. (2026, Section 4.2)</a> describe for
+the Roman detectors.</p>
+<p>The near-constant period is our own interpretation, not taken from the literature: it says that the fringe is
+not produced by the ice alone. For 300 nm of ice, <span class="arithmatex">\(2nd \approx 0.8\)</span> µm, a third of the measured
+<span class="arithmatex">\(D = 2.35\)</span> µm; the period must come mostly from the anti-reflection stack underneath, whose design is
+proprietary (<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">Mosby et al. 2020</a>), with the growing ice moving the fringes. We have not modelled the stack. For
+scale only: on Euclid's detectors one fringe corresponds to about 0.39–0.49 µm of ice at 0.94–1.16 µm
+(<a href="https://arxiv.org/abs/2611.16548">Euclid Collaboration: Schirmer et al. 2026</a>); if Roman's stack behaved alike, the 0.6 fringe seen before
+the dryout would be 0.24–0.30 µm of ice, of the order of STScI's 300 nm limit. The
+stacks differ, so this is an order of magnitude, not a measurement.</p>
+<h2 id="6-a-time-dependent-calibration">6. A time-dependent calibration<a class="headerlink" href="#6-a-time-dependent-calibration" title="Permanent link">&para;</a></h2>
+<p>The ripple is smooth in time between removals of the ice, so it can be predicted there. The model is</p>
+<div class="arithmatex">\[K_t(\lambda) = K(\lambda)\,\bigl[1 + A(t)\cos\bigl(2\pi D/\lambda + \phi(t)\bigr)\bigr],\]</div>
+<p>renormalised to a mean of 1 over 1.0–1.6 µm, with <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span> interpolated linearly in time between the
+blocks <strong>of the same ice-accumulation period</strong> (never across the dryout). The test, block by block: fit <span class="arithmatex">\(A\)</span>
+and <span class="arithmatex">\(\phi\)</span> on the training stars of the <strong>other</strong> blocks of the period, interpolate to the block's date
+(extrapolate linearly for the first and the last of the period), and apply to the block's <strong>held-out</strong>
+stars (Figure 5).</p>
+<ul>
+<li>With <span class="arithmatex">\(K\)</span> alone: 1.02 % (median over the 8 blocks before the dryout).</li>
+<li>With the interpolated ripple: <strong>0.53 %</strong>, better in 8 of
+  8 blocks (extrapolated: 01001, 05002).</li>
+<li>With the block's own ripple (from its training stars, tested on its held-out stars):
+  0.50 %, the best two numbers per block can do.</li>
+<li>Block 06003, the only one after the dryout, cannot be predicted: no other block shares its
+  period. With <span class="arithmatex">\(K\)</span> it is at 1.6 %.</li>
+</ul>
+<p>Two numbers per block take the residual most of the way from <span class="arithmatex">\(K\)</span> to the best a per-block curve achieves
+(0.35 %, calibration page Section 5.4).</p>
+<div class="marimo-book-output"><img src="../../assets/img/dc41dcff1e0cc337ec688b0d17ccdbfba5d76099a6718110444b004768989b9a.webp" loading="lazy" decoding="async" width="1600" height="652" /></div>
+
+<p><em>Figure 5. Shape residual (rms about 1, 0.85–1.72 µm) of the median held-out spectrum of each block, with
+the mean correction <span class="arithmatex">\(K\)</span> (grey), with the ripple interpolated in time from the other blocks (orange), and
+with the block's own ripple (blue). The first and last blocks before the dryout are extrapolated; the block
+after it has no other block in its period.</em></p>
+<h3 id="61-one-star-through-time">6.1 One star through time<a class="headerlink" href="#61-one-star-through-time" title="Permanent link">&para;</a></h3>
+<p>Figure 6 applies the model to a single star, the way it would be used on new data. Two things are kept out
+of the fit: the star is held out (neither <span class="arithmatex">\(K\)</span> nor the ripple used its spectra), and the ripple applied to
+each block is <strong>not</strong> that block's own fit but <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span> <strong>interpolated in time from the other blocks</strong>
+of the period (Section 6), as for an exposure taken between two calibration visits. The star is the
+brightest held-out star of detector 1 observed in all 9 blocks (F146 = 18.0,
+17 spectra; best-fitting IRTF templates G4 III HD108477, G4 III-IIIb HD94481, K1 V HD10476, K2 V HD3765).</p>
+<p>What is compared: each block's spectrum divided by the star's own mean spectrum over the 8 blocks before
+the dryout. This removes the star, its template (which changes between exposures) and <span class="arithmatex">\(K\)</span>; what is left is
+how this star's block <span class="arithmatex">\(b\)</span> departs from its average, the single-star version of <span class="arithmatex">\(K_b/K\)</span>. If the model is
+right, that departure is <span class="arithmatex">\(R_b/\langle R\rangle\)</span>, the ripple predicted for the block divided by the mean of
+the predicted ripples, processed in the same way (dashed in panel b). Panel (c) divides the first by the
+second. In 0.05 µm bins (the ripple spans about 0.5 µm; the bins average down the pixel-to-pixel noise),
+over the 8 blocks:</p>
+<ul>
+<li>with <span class="arithmatex">\(K\)</span> alone, the blocks differ by 1.5 % (median over wavelength of the spread
+  between blocks), in the drifting pattern of Figure 3, and the dashed predictions follow it: high near
+  1.1 µm in the first blocks, low there and high beyond 1.4 µm three weeks later;</li>
+<li>divided by the prediction, they differ by 0.9 %. What is left is largest in the
+  first block and in the blocks of days 22–26, at the two ends of the period, where the prediction is (or
+  is close to) an extrapolation.</li>
+</ul>
+<p>One star at F146 = 18 is near the limit: the residual spread, 0.9 %,
+is an upper limit on its noise per bin, and the ripple's amplitude is only 1–2 %. The
+<a href="../prism_ripple_stars_1042/">star-by-star page</a> shows the same comparison for 50 stars spanning the colour
+range, on all 18 detectors. The block after the dryout has no prediction and is shown in panel (b) only.</p>
+<div class="marimo-book-output"><img src="../../assets/img/16e617ff96d6a1402fdd857106148aa15ba0523396f9a3576c107cb56ec94aba.webp" loading="lazy" decoding="async" width="1600" height="687" /></div>
+
+<p><em>Figure 6. One held-out star in the 9 observing blocks, coloured by date (first block at the top of (b) and
+(c), each block offset by 4 %). (a) Its spectrum (mean of its exposures in each block), calibrated with the
+time-averaged <span class="arithmatex">\(K\)</span>: the changes are too small to see at this scale. (b) Each block divided by the star's mean
+spectrum, in 0.05 µm bins (solid), and the model's prediction for it (dashed): the ripple with <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span>
+interpolated from the other blocks' training stars, relative to the mean of the predictions. (c) Solid divided
+by dashed: what the model leaves. Numbers at right: rms of each curve about 1.</em></p>
+<h3 id="62-every-detector">6.2 Every detector<a class="headerlink" href="#62-every-detector" title="Permanent link">&para;</a></h3>
+<p>The ripple above is measured on detectors 1, 7, 9, 16 and 18 together. The other 13 detectors each have
+17 exposures (one or more per block), about 42 stars per detector and block. Their stars
+and their detectors entered neither <span class="arithmatex">\(K\)</span> nor the ripple fits, so they test the model out of sample.</p>
+<p>The test works on each detector separately, so that its static sensitivity drops out. For each
+detector, each block's shape (its stars' median ratio to their templates, divided by <span class="arithmatex">\(K\)</span>) is divided by the
+mean over the 8 blocks before the dryout. This departure is compared with the model's departure, the
+model's ripple for that block divided by the mean of its ripples over the same blocks. The models are,
+in order:</p>
+<ol>
+<li>the common ripple of this page, interpolated in time from the other blocks;</li>
+<li>the same with a per-detector amplitude scale <span class="arithmatex">\(s_d\)</span> and phase offset <span class="arithmatex">\(c_d\)</span>:
+   <span class="arithmatex">\(A_d(t) = s_d A(t)\)</span>, <span class="arithmatex">\(\phi_d(t) = \phi(t) + c_d\)</span>;</li>
+<li>the same with a per-detector phase drift <span class="arithmatex">\(r_d\)</span> added: <span class="arithmatex">\(\phi_d(t) = \phi(t) + c_d + r_d t\)</span>.</li>
+</ol>
+<p><span class="arithmatex">\(s_d\)</span>, <span class="arithmatex">\(c_d\)</span> and <span class="arithmatex">\(r_d\)</span> come from the other blocks of the same detector only (leave one block out). The
+noise floor is the departure scatter that the stars alone produce, from two random halves of each
+detector's stars.</p>
+<table>
+<thead>
+<tr>
+<th>Median rms of the departure (%)</th>
+<th><span class="arithmatex">\(K\)</span> alone</th>
+<th>common ripple</th>
+<th>+ <span class="arithmatex">\(s_d\)</span>, <span class="arithmatex">\(c_d\)</span></th>
+<th>+ <span class="arithmatex">\(r_d\)</span></th>
+<th>noise floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all 18 detectors (144 detector-blocks)</td>
+<td>0.99</td>
+<td>0.76</td>
+<td>0.65</td>
+<td>0.57</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>13 new detectors (104)</td>
+<td>1.00</td>
+<td>0.82</td>
+<td>0.69</td>
+<td>0.59</td>
+<td>0.43</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The common ripple holds on the new detectors</strong>: it lowers the departure on 75 of
+their 104 detector-blocks. <strong>Each detector has its own phase.</strong> The offsets <span class="arithmatex">\(c_d\)</span> range from
+-35° to +34°, the drifts <span class="arithmatex">\(r_d\)</span> from -4.2 to
+-0.1° per day relative to the common ripple (Figure 7), and the amplitude scales <span class="arithmatex">\(s_d\)</span> from
+0.94 to 1.67. The drifts are all negative because detector 1, with 90
+exposures against 17 for the others, supplies most of the stars of the common ripple: the common phase
+follows detector 1 (<span class="arithmatex">\(r_1\)</span> = -0.1° per day), and the other detectors' phases advance more
+slowly. With all three, the model beats <span class="arithmatex">\(K\)</span> alone on
+131 of 144 detector-blocks and the common ripple on 109
+(Figure 8). Euclid finds the same on its NISP detectors (<a href="https://arxiv.org/abs/2611.16548">Euclid Collaboration: Schirmer et al. 2026, Section 5.5.2</a>): "The
+fringes are detector-dependent because of the individual AR coating stacks and differential
+ice-deposition rates". Since the
+common ripple averages detectors whose phases differ, its amplitude is smaller than most detectors' own
+(<span class="arithmatex">\(s_d &gt; 1\)</span>).</p>
+<p><strong>What remains depends on the type of pass.</strong> In the small-dither passes (<code>002</code>) the per-detector model
+leaves 0.52 %, close to the noise floor of
+0.43 %; the phases scatter by 6° about each
+detector's linear track. In the wide passes (<code>001</code>) it leaves 0.69 %
+(noise floor 0.37 %), with a 17° scatter. In
+those passes the stars cross detectors, so each star's spectra mix several detectors' ripples. This is
+the same pattern as the per-exposure flux term (Section 7) and is consistent with it, but this page does not
+model it.</p>
+<div class="marimo-book-output"><img src="../../assets/img/314dfaa689c536c05cde6f587956f0032dcd7ba331c66068048a08031cd1fba9.webp" loading="lazy" decoding="async" width="1600" height="573" /></div>
+
+<p><em>Figure 7. The ripple phase of each detector relative to the common ripple, in the 8 blocks before the
+dryout. (a) Points: the phase fitted to each detector and block; lines: the per-detector model
+<span class="arithmatex">\(c_d + r_d t\)</span> fitted to all 8 blocks; colour: <span class="arithmatex">\(r_d\)</span>. (b) The same <span class="arithmatex">\(r_d\)</span> (colour) and <span class="arithmatex">\(c_d\)</span> (degrees, lower
+number) on the focal plane, detector numbers in bold for the five detectors of the common ripple.</em></p>
+<div class="marimo-book-output"><img src="../../assets/img/15ac0504541d695cf2e841dad52889136d149a7c4135e55f8ed041f3b28d3a4d.webp" loading="lazy" decoding="async" width="1600" height="563" /></div>
+
+<p><em>Figure 8. Median rms, over the 8 blocks before the dryout, of each detector's block departure, with <span class="arithmatex">\(K\)</span>
+alone (grey), after dividing by the common ripple (blue) and by the per-detector model (orange), all
+predicted with that block left out; the bar marks the noise floor of the stars.</em></p>
+<h3 id="using-it">Using it<a class="headerlink" href="#using-it" title="Permanent link">&para;</a></h3>
+<p>This section documents version 1, kept for checks. For use, version 2 (<a href="../../products/">calibration products</a>)
+fits the base shape and the ripple together and packages both as <code>roman_hack.sensitivity.PrismSensitivity</code>.</p>
+<p><a href="../../data/roman_disperser/prism_ripple_1042.yaml"><code>prism_ripple_1042.yaml</code></a> gives <span class="arithmatex">\(D\)</span> and, per block, the
+mean MJD, the ice-accumulation period (<code>segment</code>: number of known removals of the ice before it, listed under
+<code>ice_removals</code>), <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\phi\)</span> (radians, unwrapped within a period). For an exposure at MJD <span class="arithmatex">\(t\)</span> inside the
+measured dates of a period, divide the spectrum calibrated with the
+<a href="../prism_calibration_1042/">empirical sensitivity</a> by <span class="arithmatex">\(1 + A(t)\cos(2\pi D/\lambda + \phi(t))\)</span>,
+renormalised over 1.0–1.6 µm, using the blocks of that period only:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">roman_hack.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">interpolate_ripple</span><span class="p">,</span> <span class="n">ripple</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"prism_ripple_1042.yaml"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">record</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">fh</span><span class="p">)[</span><span class="s2">"prism_sensitivity_ripple"</span><span class="p">]</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">segment</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"mjd"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">t</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">record</span><span class="p">[</span><span class="s2">"ice_removals"</span><span class="p">])</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">record</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]</span> <span class="k">if</span> <span class="n">b</span><span class="p">[</span><span class="s2">"segment"</span><span class="p">]</span> <span class="o">==</span> <span class="n">segment</span><span class="p">]</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">a</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">interpolate_ripple</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s2">"mjd"</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">],</span> <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">],</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                            <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s2">"phase_rad"</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">])</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">corrected</span> <span class="o">=</span> <span class="n">flux</span> <span class="o">/</span> <span class="n">ripple</span><span class="p">(</span><span class="n">wavelength_um</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s2">"path_difference_um"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>The values are fitted to detectors 1, 7, 9, 16 and 18 together, an average over detectors whose phases
+advance at different rates (Figure 4). For one detector <span class="arithmatex">\(d\)</span>, the <code>detectors</code> entry of the same file gives
+<code>scale</code> (<span class="arithmatex">\(s_d\)</span>), <code>offset_rad</code> (<span class="arithmatex">\(c_d\)</span>) and <code>drift_rad_per_day</code> (<span class="arithmatex">\(r_d\)</span>, per day since <code>reference_mjd</code>):
+multiply <span class="arithmatex">\(A(t)\)</span> by <span class="arithmatex">\(s_d\)</span> and add <span class="arithmatex">\(c_d + r_d\,(t - t_0)\)</span> to <span class="arithmatex">\(\phi(t)\)</span> (Section 6.2). These are fitted to
+the 8 blocks before the dryout and, like the common values, apply only to that period. A decontamination
+at an unknown date would also reset the ripple (Section 4). <code>roman_hack.calibration.RippleModel</code> does all
+of this: <code>RippleModel.read("prism_ripple_1042.yaml").factor(wavelength_um, t, sca)</code> returns the factor that
+multiplies <span class="arithmatex">\(K\)</span> (divide the calibrated flux by it). Sensitivity files with the factor applied, per detector
+and block, are in Section 6.3.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>MJD</th>
+<th>Period</th>
+<th><span class="arithmatex">\(A\)</span> (%)</th>
+<th><span class="arithmatex">\(\phi\)</span> (rad)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r0104201001</code></td>
+<td>61337.019</td>
+<td>0</td>
+<td>1.26</td>
+<td>-1.059</td>
+</tr>
+<tr>
+<td><code>r0104201002</code></td>
+<td>61340.265</td>
+<td>0</td>
+<td>1.15</td>
+<td>-0.420</td>
+</tr>
+<tr>
+<td><code>r0104202001</code></td>
+<td>61344.937</td>
+<td>0</td>
+<td>1.19</td>
+<td>+1.115</td>
+</tr>
+<tr>
+<td><code>r0104202002</code></td>
+<td>61350.089</td>
+<td>0</td>
+<td>1.55</td>
+<td>+1.406</td>
+</tr>
+<tr>
+<td><code>r0104203002</code></td>
+<td>61350.662</td>
+<td>0</td>
+<td>1.43</td>
+<td>+1.387</td>
+</tr>
+<tr>
+<td><code>r0104204002</code></td>
+<td>61355.955</td>
+<td>0</td>
+<td>1.35</td>
+<td>+1.951</td>
+</tr>
+<tr>
+<td><code>r0104205001</code></td>
+<td>61359.395</td>
+<td>0</td>
+<td>1.93</td>
+<td>+2.666</td>
+</tr>
+<tr>
+<td><code>r0104205002</code></td>
+<td>61362.863</td>
+<td>0</td>
+<td>1.92</td>
+<td>+2.837</td>
+</tr>
+<tr>
+<td><code>r0104206003</code></td>
+<td>61374.958</td>
+<td>1</td>
+<td>2.20</td>
+<td>-1.672</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-sensitivity-files-time-averaged-and-per-block">6.3 Sensitivity files: time-averaged and per block<a class="headerlink" href="#63-sensitivity-files-time-averaged-and-per-block" title="Permanent link">&para;</a></h3>
+<p>The ripple can also be applied to the sensitivity itself. Next to the time-averaged files of the
+<a href="../prism_calibration_1042/">empirical calibration</a> (Section 5.5), which are unchanged, there is now one file
+per detector and observing block, <span class="arithmatex">\(S_{d,b} = G\,K\,S\,F_d(t_b)\)</span>, with <span class="arithmatex">\(F_d\)</span> the factor of
+<code>RippleModel</code> above at the block's mean date. Both are in the layout of the pre-flight files
+(<code>WAVELENGTH</code>, <code>SENSITIVITY</code>, <code>ERROR</code>). Both sets are version 1, kept for checks: the per-block files do not
+average exactly to the time-averaged ones (the ripple was fitted relative to <span class="arithmatex">\(K\)</span>, which holds the training
+stars' average ripple), and the folders have no <code>sensitivity_map.yaml</code>. Version 2
+(<a href="../../products/">calibration products</a>) fixes both.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Time-averaged</th>
+<th>Per block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files</td>
+<td><code>sensitivities-prism-empirical-1042/SCA&lt;n&gt;_prism_sens_emp1042.fits</code> (18)</td>
+<td><code>sensitivities-prism-ripple-1042/SCA&lt;n&gt;_prism_sens_rip1042_&lt;block&gt;.fits</code> (18 × 9)</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td><span class="arithmatex">\(K\)</span>, mean over the 9 blocks</td>
+<td><span class="arithmatex">\(K\)</span> times the ripple of the detector at the block's date</td>
+</tr>
+<tr>
+<td><code>ERROR</code> (1.0–1.6 µm, median)</td>
+<td>0.89 %: statistical and block-to-block scatter of <span class="arithmatex">\(K\)</span></td>
+<td>0.58 %: statistical, and what the ripple model leaves on that detector (Section 6.2)</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>any date; dates outside program 1042</td>
+<td>exposures within the dates of program 1042</td>
+</tr>
+<tr>
+<td>Header</td>
+<td><code>GREY</code>, <code>KMIN_UM</code>, <code>KMAX_UM</code></td>
+<td>also <code>BLOCK</code>, <code>MJD</code>, <code>SEGMENT</code>, <code>RIPMODEL</code>, <code>RIPAMP</code>, <code>RIPPHASE</code>, <code>RIPRMS</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two differ by the ripple, 3.6 % peak to peak (median over files, 1.0–1.6 µm).
+Before the dryout each file uses its detector's own parameters (<code>RIPMODEL = per-detector</code>); for the one
+block after it, only the common ripple measured on that block is known (<code>RIPMODEL = common</code>). For an
+exposure between two blocks, <code>RippleModel.factor</code> interpolates. The <code>ERROR</code> of a per-block file is the
+leave-one-block-out residual, so it already counts the error of predicting a block from the others; the
+files of the 8 blocks were fitted with those blocks included, and should do at least as well. Figure 9
+compares the two versions for one detector. All 162 files:
+<a href="../../data/roman_disperser/sensitivities-prism-ripple-1042/sensitivities-prism-ripple-1042.tar.gz"><code>sensitivities-prism-ripple-1042.tar.gz</code></a>.</p>
+<div class="marimo-book-precompute-cell" data-precompute-cell="32" data-precompute-widget="sens_pick">
+<div class="marimo-book-output">
+<marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003edetector&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='true'></marimo-slider>
+</div>
+</div>
+<div class="marimo-book-precompute-controls"><div class="marimo-book-precompute-control" data-precompute-widget="sens_pick"></div></div>
+
+<div class="marimo-book-precompute-cell" data-precompute-cell="33" data-precompute-widget="sens_pick">
+<div class="marimo-book-output"><img src="../../assets/img/680c5bd370ff5d03767498132a0d677ec26570b963862996fedc9bc3e910863d.webp" loading="lazy" decoding="async" width="1600" height="613" /></div>
+</div>
+<p><em>Figure 9. The two versions of the sensitivity file for one detector (choose it with the slider). (a) Each
+per-block file divided by the time-averaged file: the ripple of the detector at the date of the block
+(solid before the dryout, dashed after it), and the time-averaged file's uncertainty (grey band). Outside
+0.85–1.72 µm the ripple is held at its edge value. (b) Relative uncertainty in the time-averaged file
+(orange) and in the per-block files: removing the ripple removes most of the block-to-block term; beyond
+the measured range of <span class="arithmatex">\(K\)</span> both include the full correction <span class="arithmatex">\(|K - 1|\)</span>. The per-block files of one detector
+share one uncertainty before the dryout, so their lines overlap.</em></p>
+<h2 id="7-the-per-exposure-flux-term-follows-the-pointing-pattern">7. The per-exposure flux term follows the pointing pattern<a class="headerlink" href="#7-the-per-exposure-flux-term-follows-the-pointing-pattern" title="Permanent link">&para;</a></h2>
+<p>The calibration also found a flux scale per exposure, <span class="arithmatex">\(b_{kd}\)</span> in
+<span class="arithmatex">\(\ln F_{ikd} = a_i + b_{kd}\)</span> (star <span class="arithmatex">\(i\)</span>, exposure <span class="arithmatex">\(k\)</span>, detector <span class="arithmatex">\(d\)</span>), that scatters by
+0.8 % (NMAD, a standard deviation robust to outliers; detector 1). Within a block it hardly
+follows the sky level (r = -0.25), the
+aperture (+0.04), the guiding jitter (-0.26) or the position in the
+sequence (-0.06). It does follow the type of pass (Figure 10):</p>
+<table>
+<thead>
+<tr>
+<th>Passes</th>
+<th>Exposures</th>
+<th>Largest separation of two pointings in a block</th>
+<th>Scatter of <span class="arithmatex">\(b\)</span> within blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>…001</code></td>
+<td>66</td>
+<td>2644″</td>
+<td>1.12 %</td>
+</tr>
+<tr>
+<td><code>…002</code></td>
+<td>20</td>
+<td>318″</td>
+<td>0.35 %</td>
+</tr>
+<tr>
+<td><code>…003</code></td>
+<td>4</td>
+<td>318″</td>
+<td>0.46 %</td>
+</tr>
+</tbody>
+</table>
+<p>The two pass types are the program's baseline visits (22 dithered prism positions) and repeat visits (4
+positions; <a href="https://www.stsci.edu/roman-program-info/program/?program=1042">STScI 2026a</a>). A detector spans about 0.12° (450″, 4088 pixels of 0.11″;
+<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">STScI 2026e</a>). In the small dithers a star moves by up to about
+2900 pixels, mostly on the same detector; in the <code>001</code> passes (up to 0.73°) it moves across
+several detectors. The Level 2 files were made <strong>without a flat field</strong> (<code>flat_field: SKIPPED</code> in their
+metadata; the exposure pipeline does not apply it to spectroscopic data, <a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">STScI 2026d</a>). A flat field
+corrects the differences in sensitivity between pixels, across a detector and from one detector to
+another. Pixel-scale structure matters little here: a box sum covers many pixels, the term <span class="arithmatex">\(b_{kd}\)</span> is a
+median over many stars, and the small dithers already move stars by up to 2900 pixels without a large
+scatter. What distinguishes the <code>001</code> passes is that stars cross from one detector to another. The star
+term <span class="arithmatex">\(a_i\)</span> then averages the sensitivities of several detectors (and of distant parts of them), and the
+stars that one exposure places on detector <span class="arithmatex">\(d\)</span> come out brighter or fainter together by the difference
+between that detector's sensitivity and their average: this is what <span class="arithmatex">\(b_{kd}\)</span> measures. A missing
+correction of the detector-to-detector or large-scale sensitivity would therefore give a larger scatter
+in the <code>001</code> passes, as the table shows. This is consistent with a flat-field origin but does not prove
+it. One point it must also explain: the <a href="../prism_calibration_1042/">calibration page</a> (Section 4.2) finds
+a similar <span class="arithmatex">\(b\)</span> for one exposure on different detectors, which needs the pointing pattern to move the stars
+of all detectors between more and less sensitive regions in a similar way. We could not test it on one
+detector: the pointings barely overlap there, so star, exposure and position terms are degenerate. It
+needs a joint fit over all 18 detectors.</p>
+<div class="marimo-book-output"><img src="../../assets/img/d45dc8562d0e1b3550d001ea9f0351dbc18070b451f486fb5ec42423a7eca493.webp" loading="lazy" decoding="async" width="1600" height="590" /></div>
+
+<p><em>Figure 10. Per-exposure flux term of detector 1, relative to the mean of its block, against time, by type
+of pass.</em></p>
+<h2 id="8-what-is-left">8. What is left<a class="headerlink" href="#8-what-is-left" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A quantitative model of the fringe</strong>: ice on the anti-reflection stack of each detector, fitted to all
+  five detectors at once. It needs the stack's optical design, which is proprietary (<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">Mosby et al. 2020</a>), and
+  the dates of the decontaminations (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a> gives none). <a href="https://arxiv.org/abs/2612.19240">Terry et al. (2026, Section 4.2)</a> report that
+  a detector response model with chromatic ice terms "has not yet been implemented in any official SOC data
+  processing" and is expected in the Roman calibration files by the start of science operations (January
+  2027); when it is, this empirical ripple can be compared with it.</li>
+<li><strong>The wide passes</strong>: on every detector the per-detector model leaves more in the <code>001</code> passes than in the
+  <code>002</code> passes (Section 6.2), where stars cross detectors.</li>
+<li><strong>The blocks after the dryout</strong>: with one block, the drift after 20 November 2026 cannot be measured.</li>
+<li><strong>A flat-field test</strong>: a joint fit of star, exposure and detector-position terms over all detectors.</li>
+</ul>
+<h2 id="9-reproduce">9. Reproduce<a class="headerlink" href="#9-reproduce" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_calibration.py<span class="w">   </span><span class="c1"># K, block curves, held-out test (see that page)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_repeats.py<span class="w"> </span>--other-detectors<span class="w">   </span><span class="c1"># spectra of detectors 2-6, 8, 10-15, 17</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_ripple.py<span class="w">        </span><span class="c1"># ripple fits, prediction tests, prism_ripple_1042.yaml</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_sensitivity_empirical.py<span class="w">   </span><span class="c1"># time-averaged sensitivity files (unchanged)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_sensitivity_ripple.py<span class="w">      </span><span class="c1"># per-block sensitivity files (Section 6.3)</span>
+</span></code></pre></div>
+<p>The ripple functions are in <code>roman_hack.calibration</code> (<code>ripple</code>, <code>fit_ripple</code>, <code>fit_ripple_path</code>,
+<code>interpolate_ripple</code>, and <code>RippleModel</code> to apply the ripple). The date of the dryout is set in <code>scripts/build_prism_ripple.py</code>
+(<code>ICE_REMOVALS_MJD</code>).</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Born, M. &amp; Wolf, E. 1999, <em>Principles of Optics</em>, 7th ed., Cambridge University Press (<a href="https://doi.org/10.1017/CBO9781139644181">doi.org</a>)<ul>
+<li>Dohnálek, Z., et al. 2003, J. Chem. Phys. 118, 364, density and index of amorphous ice films (<a href="https://doi.org/10.1063/1.1525805">doi.org</a>)</li>
+<li>Euclid Collaboration: Schirmer, M., Paterson, K., et al. 2026, <em>Euclid Data Release 1 (DR1): Spacecraft performance in the L2 environment</em>, arXiv:2611.16548 (<a href="https://arxiv.org/abs/2611.16548">arxiv.org</a>)</li>
+<li>Euclid Collaboration: Schirmer, M., et al. 2023, A&amp;A 675, A142, <em>Euclid preparation XXIX. Water ice in spacecraft I</em> (<a href="https://doi.org/10.1051/0004-6361/202346635">doi.org</a>)</li>
+<li>Gaia Collaboration: Prusti, T., et al. 2016, A&amp;A 595, A1, <em>The Gaia mission</em> (<a href="https://doi.org/10.1051/0004-6361/201629272">doi.org</a>)</li>
+<li>Mastrapa, R. M., et al. 2008, Icarus 197, 307, optical constants of amorphous and crystalline H<span class="arithmatex">\(_2\)</span>O ice (<a href="https://doi.org/10.1016/j.icarus.2008.04.008">doi.org</a>)</li>
+<li>Mosby, G., Jr., et al. 2020, JATIS 6, 046001, the H4RG-10 detectors of the Roman WFI (<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">doi.org</a>)</li>
+<li>STScI 2026a, Roman program 1042, <em>CAR-192 Ice Characterization – Trending WSM (Prism)</em>, program page; program description: <a href="https://www.stsci.edu/roman-program-info/download/roman/pdf/1042/">PDF</a> (<a href="https://www.stsci.edu/roman-program-info/program/?program=1042">stsci.edu</a>)</li>
+<li>STScI 2026b, <em>Commissioning Data Considerations</em>, Roman documentation (RDox), 8 December 2026, section "Ice Accumulation and Characterization" (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026d, <em>Exposure Pipeline</em>, Roman documentation (RDox), Roman WFI data pipelines (<a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026e, <em>WFI Quick Reference</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">roman-docs.stsci.edu</a>)</li>
+<li>Terry, S. K., Anderson, J., et al. 2026, <em>The Roman GBTDS Commissioning Catalog</em>, arXiv:2612.19240 (<a href="https://arxiv.org/abs/2612.19240">arxiv.org</a>)</li>
+<li>Warren, S. G. &amp; Brandt, R. E. 2008, J. Geophys. Res. 113, D14220, optical constants of ice from the ultraviolet to the microwave (tables: <a href="https://atmos.uw.edu/ice_optical_constants/">atmos.uw.edu</a>) (<a href="https://doi.org/10.1029/2007JD009744">doi.org</a>)</li>
+</ul>
+</li>
+</ul>
+<div class="marimo-book-precompute-data" markdown="0">
+<template class="marimo-book-precompute-widget" data-precompute-widget="sens_pick">{"var_name":"sens_pick","kind":"slider","values":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"default":1,"label":"detector"}</template>
+</div>
+<div class="marimo-book-precompute-data" markdown="0">
+<template class="marimo-book-precompute-table" data-precompute-widget="sens_pick">{"2":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='2' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/1101fe492a03cb44f9091115605f8099f5a7b33bbfccd379e62cba452294c72d.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"3":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='3' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/f2f028b9d2a42edd695d202534d3d5c8a213f44a9af9b2fd79b4f137a6d93a36.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"4":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='4' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/94d0f88d6ff4fd40e887866bad79484446a9fc41e1aee64c773f8d4860bc99ca.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"5":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='5' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/d3fcd90df53d1a2bb9c42a726e7579742c84652f4dc6728d74a5894bef0da9de.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"6":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='6' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/f8fe89491f33b6d9bbe583ab5109dbbf935216a46840edaf6c68aa0fe2c87f2b.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"7":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='7' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/682e81206ee65a1732059ffc595cb16a18e9e57f10a710efe33b4db17c672dc1.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"8":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='8' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/f110a46f4f21e0e319d43a2ba8bebd9a1ba8fc06d68a3e7f423aa70bd18103f2.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"9":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='9' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/a75490c778a688770ba47322b0cc72687cf31c9dabe3c28c23e0b2cdf17fbc95.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"10":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='10' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/5cd94ac4dc94c40e700f1dd4ae3ed0c03a794e08ac78ffce9b56804a9a04c0f1.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"11":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='11' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/fe741da3d2a099592bebe9a203602374230cdd42773d828a974464c44ac80c5b.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"12":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='12' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/b676d63644f4da478fbbee033c3f9e7ad07246497063ee60dd605fbc03eb6153.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"13":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='13' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/42c7f490c7bd4acebc9070b20dbc4e1290f12f24d830535a162b57972c201350.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"14":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='14' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/38b68fed02e01fe6642e89442465a025985aa85a68f3455374a8e053a5c9abbc.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"15":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='15' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/35921cace2a38e4b8df0305da3538dbe964b12dd9122c92a617263a7ba2768b3.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"16":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='16' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/e21d1f961a60402a06a6de65d07652b98999b2f0d92729b2efd8df88987cbed4.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"17":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='17' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/c840f8b73cc7ccfa04e96b6d1fcf980cbd9cd524a458a62d42238dca29ae743f.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"},"18":{"32":"\u003cdiv class=\"marimo-book-output\"\u003e\n\u003cmarimo-slider data-initial-value='18' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003edetector\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-start='1' data-stop='18' data-step='1' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='\u0026quot;horizontal\u0026quot;' data-show-value='false' data-include-input='false' data-full-width='true'\u003e\u003c/marimo-slider\u003e\n\u003c/div\u003e","33":"\u003cdiv class=\"marimo-book-output\"\u003e\u003cimg src=\"../../assets/img/33ed02b8bd81ee296fa81b947aeb0f3a6df071741078707aab43c9b8a934c59f.webp\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"613\" /\u003e\u003c/div\u003e"}}</template>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../prism_calibration_1042/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Empirical prism calibration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Empirical prism calibration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../prism_ripple_stars_1042/" class="md-footer__link md-footer__link--next" aria-label="Next: Drifting ripple, star by star">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Drifting ripple, star by star
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Made with <a href="https://marimobook.org" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true" style="vertical-align:-0.18em;margin-right:0.35em"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M30 35 L49 52 L49 67 Q39.5 67 30 59 Z" fill="currentColor"></path><path d="M70 35 L51 52 L51 67 Q60.5 67 70 59 Z" fill="currentColor"></path></svg>Marimo-Book</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "toc.follow", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/mathjax.js?v=0.1.48"></script>
+      
+        <script src="../../javascripts/marimo_book.js?v=0.1.48" defer></script>
+      
+    
+  </body>
+</html>

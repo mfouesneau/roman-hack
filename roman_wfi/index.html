@@ -1,0 +1,1973 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.">
+      
+      
+      
+      
+        <link rel="prev" href="../products/">
+      
+      
+        <link rel="next" href="../datasets/roman_comm_cat/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>The Roman WFI (overview) - Roman hack day 2026 (MPIA)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=0.1.48">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-roman-wide-field-instrument-for-this-project" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Roman hack day 2026 (MPIA)" class="md-header__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Roman hack day 2026 (MPIA)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The Roman WFI (overview)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Roman hack day 2026 (MPIA)" class="md-nav__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Roman hack day 2026 (MPIA)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roman hack day 2026 (MPIA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results recap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration products and how to use them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-telescope-detectors-and-field-of-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Telescope, detectors and field of view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-imaging-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Imaging filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-slitless-spectroscopy-prism-and-grism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Slitless spectroscopy: prism and grism
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-readout-and-level-2-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Readout and Level 2 data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-this-project-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where this project uses it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/roman_comm_cat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/roman_comm_cat_cosmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSMOS: first look
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/mast_l2_prism_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism exposure (program 1042)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_trace_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, SCA 1 (roman_disperser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_trace_correction_fpa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_stability_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace stability across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_spectra_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra of EDF-N stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_spectra_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_repeats_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeat prism spectra across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_calibration_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_ripple_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/prism_ripple_stars_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drifting ripple, star by star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/cosmos_f158_vs_h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F158 against UltraVISTA H (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/cosmos_is_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How clean is is_star (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/roman_hack/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman_hack
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    roman_hack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalogues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/disperser_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    disperser_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/photometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    photometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/prism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/prism_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism_correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/repeats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    repeats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/ripple_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ripple_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/spectra_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spectra_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/roman_hack/synphot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    synphot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-telescope-detectors-and-field-of-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Telescope, detectors and field of view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-imaging-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Imaging filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-slitless-spectroscopy-prism-and-grism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Slitless spectroscopy: prism and grism
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-readout-and-level-2-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Readout and Level 2 data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-this-project-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where this project uses it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-roman-wide-field-instrument-for-this-project">The Roman Wide Field Instrument, for this project<a class="headerlink" href="#the-roman-wide-field-instrument-for-this-project" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">BLUF / TL;DR</p>
+<p>Roman's Wide Field Instrument (WFI) is a 0.28 deg² near-infrared camera: 18 detectors of
+4088 × 4088 active pixels at about 0.11″ per pixel, behind a 2.4 m telescope. One wheel in front of the
+detectors selects what reaches them: one of eight imaging filters (0.48 to 2.3 µm), a <strong>grism</strong>
+(1.00 to 1.93 µm, R ≈ 460 λ/µm) or a <strong>prism</strong> (0.75 to 1.80 µm, R ≈ 80 to 180;
+<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-optical-elements">STScI 2026f</a>). Both dispersers are
+slitless: every source in the field leaves a spectrum on the detector, a few hundred pixels long, at a
+position set by its sky position and wavelength. The data we work with are the commissioning prism
+exposures of program 1042 (EDF-N) and the roman-comm-cat source catalogues. In flight, the Level 2 WCS
+of these exposures gives pixel scales of 0.1032″ to 0.1102″ and an active area
+of 0.268 deg² (nominal 0.11″ and 0.281 deg²).</p>
+</div>
+<p>This page is an overview of what the other pages assume. Numbers quoted in the text are pre-flight values
+from the STScI Roman documentation (RDox) and the <code>roman-technical-information</code> repository; numbers
+computed on the page come from the files we use (Level 2 WCS, effective-area tables, our corrected prism
+model). Units: wavelength λ in µm, angles in arcsec (″) or degrees, effective area in m².</p>
+<h2 id="1-telescope-detectors-and-field-of-view">1. Telescope, detectors and field of view<a class="headerlink" href="#1-telescope-detectors-and-field-of-view" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telescope</td>
+<td>2.4 m primary, 2.36 m effective aperture (stop)</td>
+</tr>
+<tr>
+<td>Detectors</td>
+<td>18 Teledyne H4RG-10 HgCdTe arrays ("SCAs", sensor chip assemblies), 4096 × 4096 pixels of 10 µm, of which 4088 × 4088 see light (a 4-pixel border of reference pixels)</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>three rows of six detectors; detector numbers WFI01 to WFI18</td>
+</tr>
+<tr>
+<td>Pixel scale</td>
+<td>0.11″ (nominal); one detector covers about 7.5′ × 7.5′</td>
+</tr>
+<tr>
+<td>Field of view</td>
+<td>0.281 deg² of active pixels (0.320 deg² including the gaps), about 0.8° × 0.4°</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>off-axis: the field centre is 0.496° from the telescope boresight</td>
+</tr>
+<tr>
+<td>Wavelength range</td>
+<td>0.48 to 2.3 µm (filters); detector cut-off near 2.5 µm</td>
+</tr>
+</tbody>
+</table>
+<p>The 4-pixel border of each detector does not see light
+(<a href="https://archive.stsci.edu/missions-and-data/roman/wfi-triplet-test-data">MAST, WFI triplet test data</a>):
+these reference pixels track the drift of the bias, which the pipeline then removes from the light-sensitive pixels
+(<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">Mosby et al. 2020</a>). <strong>Persistence:</strong> a bright source leaves a faint afterimage on the detector that
+decays about as <span class="arithmatex">\(1/t\)</span> over the following exposures
+(<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/wfi-detectors/non-ideal-detector-effects">RDox, non-ideal detector effects</a>),
+so where few exposures overlap it can survive as a spurious source in a catalogue.</p>
+<p>The figure draws the 18 detectors with the flight WCS of the commissioning exposure
+<code>r0104201001001001001</code>, in the telescope frame (V2, V3; arcsec). On each detector, the arrow is the
+prism spectrum of a star at the detector centre, from 0.76 µm (tail) to 1.8 µm (head), from our
+corrected trace model (<a href="../analysis/prism_trace_correction_fpa/">prism trace correction</a>).</p>
+<div class="marimo-book-output"><img src="../assets/img/ea41f130edfbc71e57a59972ba37c4516d90a6a45a864428f75779aa27a40d05.webp" loading="lazy" decoding="async" width="1088" height="1123" /></div>
+
+<h2 id="2-imaging-filters">2. Imaging filters<a class="headerlink" href="#2-imaging-filters" title="Permanent link">&para;</a></h2>
+<p>Eight filters: six contiguous medium bands from 0.48 to 2.0 µm (F062 to F184), F213 at the red end and
+a wide band F146 (0.93 to 2.0 µm) for the faintest sources. Names give the central wavelength in units
+of 10 nm. The effective area <span class="arithmatex">\(A(\lambda)\)</span> is the collecting area of the telescope multiplied by the
+throughput of mirrors, filter and detector quantum efficiency: it converts a photon flux density into a
+count rate. The table and figure come from the version 8 effective-area tables (<code>roman-technical-information</code>,
+2024-03-01), averaged over the 18 detectors; "half-maximum range" is where the effective area exceeds
+half its peak, and the pivot wavelength is
+<span class="arithmatex">\(\lambda_p = \sqrt{\int A\lambda\,d\lambda / \int A\lambda^{-1}\,d\lambda}\)</span>, the wavelength at which
+band-averaged <span class="arithmatex">\(f_\nu\)</span> and <span class="arithmatex">\(f_\lambda\)</span> convert as <span class="arithmatex">\(f_\nu = f_\lambda \lambda_p^2 / c\)</span> for any spectrum
+(<a href="https://doi.org/10.1086/429382">Tokunaga &amp; Vacca 2005</a>). Other sources give
+widths with other definitions (full filter edges, FWHM or an RMS width): compare like with like.</p>
+<div><style> .dataframe > thead > tr, .dataframe > tbody > tr { text-align: right; white-space: pre-wrap; } </style> <small>shape: (10, 4)</small><table border="1" class="dataframe"><thead><tr><th>element</th><th>half-maximum range (µm)</th><th>pivot (µm)</th><th>peak effective area (m²)</th></tr><tr><td>str</td><td>str</td><td>f64</td><td>f64</td></tr></thead><tbody><tr><td>&quot;F062&quot;</td><td>&quot;0.483–0.759&quot;</td><td>0.628</td><td>2.08</td></tr><tr><td>&quot;F087&quot;</td><td>&quot;0.761–0.981&quot;</td><td>0.872</td><td>2.55</td></tr><tr><td>&quot;F106&quot;</td><td>&quot;0.933–1.197&quot;</td><td>1.062</td><td>2.57</td></tr><tr><td>&quot;F129&quot;</td><td>&quot;1.126–1.450&quot;</td><td>1.284</td><td>2.53</td></tr><tr><td>&quot;F158&quot;</td><td>&quot;1.384–1.780&quot;</td><td>1.58</td><td>2.67</td></tr><tr><td>&quot;F184&quot;</td><td>&quot;1.680–2.000&quot;</td><td>1.838</td><td>2.44</td></tr><tr><td>&quot;F213&quot;</td><td>&quot;1.959–2.307&quot;</td><td>2.131</td><td>2.49</td></tr><tr><td>&quot;F146&quot;</td><td>&quot;0.926–1.997&quot;</td><td>1.434</td><td>2.71</td></tr><tr><td>&quot;Prism&quot;</td><td>&quot;0.760–1.814&quot;</td><td>1.257</td><td>2.58</td></tr><tr><td>&quot;Grism (1st order)&quot;</td><td>&quot;1.006–1.902&quot;</td><td>1.423</td><td>2.12</td></tr></tbody></table></div>
+
+<p>The catalogues we use (roman-comm-cat) list F062, F087, F106, F129, F146, F158, F184 and F213
+fluxes, depending on the field (<a href="../datasets/roman_comm_cat/">dataset page</a>).</p>
+<div class="marimo-book-output"><img src="../assets/img/84a2b2329c0b4b994b8927d169fa59b4509a865756f9b813b65be67a5a126fab.webp" loading="lazy" decoding="async" width="1600" height="665" /></div>
+
+<h2 id="3-slitless-spectroscopy-prism-and-grism">3. Slitless spectroscopy: prism and grism<a class="headerlink" href="#3-slitless-spectroscopy-prism-and-grism" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Prism (P127)</th>
+<th>Grism (G150)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wavelength range</td>
+<td>0.75–1.80 µm</td>
+<td>1.00–1.93 µm</td>
+</tr>
+<tr>
+<td>Resolving power (per 2 pixels)</td>
+<td>R ≈ 80–180, highest in the blue</td>
+<td>R ≈ 461 λ/µm, i.e. about 460–890</td>
+</tr>
+<tr>
+<td>Dispersion direction (on-axis, detector)</td>
+<td>−Y</td>
+<td>+Y</td>
+</tr>
+<tr>
+<td>Main survey use</td>
+<td>supernova spectra, High Latitude Time Domain Survey</td>
+<td>galaxy redshifts (Hα, [O III]), High Latitude Wide Area Survey</td>
+</tr>
+</tbody>
+</table>
+<p>The prism range and resolving power in the table are those of the RDox optical-elements page
+(<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-optical-elements">STScI 2026f</a>). The RDox Prism page gives on-axis laboratory values of 760–1800 nm and
+R ≈ 100–180 per 2-pixel resolution element
+(<a href="https://roman-docs.ipac.caltech.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/prism">RDox, prism</a>;
+<a href="https://doi.org/10.1117/1.JATIS.10.1.014003">Bray et al. 2024</a>); our corrected trace model gives its own values below. The grism resolving power
+differs between sources (R = 451, 461, "~600", 475–900); we quote the
+repository value. Neither element has a slit: each disperses the whole field. In a slit spectrograph the
+slit fixes which source the instrument observes and where each wavelength lands. Without a slit, the source's own
+position on the sky plays that role, so we know the wavelength scale of each spectrum only once we know its
+direct (undispersed) position. Each source produces a trace whose position depends on the
+source's position in the field and on wavelength. Traces of neighbouring sources overlap and contaminate
+each other, and the dispersed sky of the whole band falls on every pixel. The image width of a source
+also sets the spectral resolution: an extended source smears its own spectrum (<a href="https://doi.org/10.1086/596715">Kümmel et al. 2009</a>).
+This is why our prism analyses use isolated stars (<a href="../analysis/prism_spectra_1042/">prism spectra</a>).</p>
+<p>A prism disperses non-linearly, because the refractive index of glass changes faster with wavelength
+in the blue than in the red (normal dispersion; <a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999</a>). A grism adds a grating, whose
+dispersion is close to linear in wavelength. On our corrected model of SCA 1, a trace from 0.76 to 1.8 µm is
+182 pixels long, and the resolving power per two pixels falls from
+174 at 0.76 µm to a minimum of 85 near 1.4 µm,
+then rises slightly to 95 at 1.8 µm (figure). The <code>roman_disperser</code> optical model
+describes the trace position; on these data we had to correct it by tens to hundreds of pixels
+(<a href="../analysis/prism_trace_correction_fpa/">prism trace correction</a>).</p>
+<div class="marimo-book-output"><img src="../assets/img/0635b5a8cc8da3b62856fda4cda5575a6e1bc83aa9102395b5c8f8f2280a8ad0.webp" loading="lazy" decoding="async" width="1600" height="594" /></div>
+
+<p><em>Figure: dispersion and resolving power of the prism along a trace at the centre of SCA 1, from the
+corrected trace model; R is λ divided by the wavelength range of two pixels (the PSF is about two pixels
+wide).</em></p>
+<h2 id="4-readout-and-level-2-data">4. Readout and Level 2 data<a class="headerlink" href="#4-readout-and-level-2-data" title="Permanent link">&para;</a></h2>
+<p>The WFI reads its detectors non-destructively during the exposure ("up the ramp"): each read measures the
+charge collected so far without resetting the pixel, so the signal of a pixel grows as a ramp whose slope
+is the count rate. On board, the electronics average groups of reads into <strong>resultants</strong>, following a MultiAccum (MA)
+table; the ground pipeline fits the ramp of resultants of each pixel and returns a count rate. Fitting
+the whole ramp lowers the read noise compared with a single difference of two reads, and a cosmic ray
+shows as a step in the ramp: the fit detects it, flags the pixel (<code>JUMP_DET</code>), splits the ramp at the
+step and fits the segments on either side (<a href="https://doi.org/10.1086/318615">Offenberg et al. 2001</a>; <a href="https://doi.org/10.1086/662593">Anderson &amp; Gordon 2011</a>;
+<a href="https://roman-pipeline.readthedocs.io/en/latest/roman/ramp_fitting/ols-description.html">romancal ramp fitting</a>).
+The read time is 3.16 s for imaging and 5.14 s for
+spectroscopy (current MA tables); our prism files report <code>frame_time</code> = 5.14116 s,
+<code>SP_300_16</code> with 16 resultants, for an exposure time of
+298 s.</p>
+<p>Level 2 <code>_cal</code> files hold the count-rate image (<code>data</code>), its error (<code>err</code>), a data-quality bit mask (<code>dq</code>;
+bits listed in the <a href="https://roman-pipeline.readthedocs.io/en/latest/roman/references_general/references_general.html">romancal data quality flags</a>)
+and a GWCS (<code>meta.wcs</code>) from pixels to the sky through the telescope frame (V2, V3). For the prism files
+of this release, the data stay in DN/s (<code>meta.cal_step.flux</code> is INCOMPLETE) and the pipeline skips the flat
+field: it does not apply the flatfield reference file to data obtained in spectroscopic mode (<a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">STScI 2026d</a>).
+<strong>Why slitless data are not flat-fielded as images.</strong> A flat field corrects the pixel-to-pixel
+sensitivity, which depends on wavelength. In an imaging flat each pixel sees one band; in a slitless
+image the wavelength a pixel receives depends on the position of each source, so an imaging flat does
+not apply as it stands. Slitless extraction software instead flat-fields each pixel during extraction,
+at the wavelength assigned to it from the trace model (<a href="https://doi.org/10.1086/596715">Kümmel et al. 2009</a>). A DN (data number) is the unit of the analogue-to-digital converter; converting
+to electrons needs the gain of each detector, from the CRDS reference file named in the file's metadata
+(<code>meta.ref_file.gain</code>; 1.6 to 2.1 e⁻/DN for these detectors, about 1.8 typical).</p>
+<h2 id="5-where-this-project-uses-it">5. Where this project uses it<a class="headerlink" href="#5-where-this-project-uses-it" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../datasets/roman_comm_cat/">roman-comm-cat v0.1</a>: source catalogues from WFI imaging, in the bands
+  above.</li>
+<li><a href="../datasets/mast_l2_prism_1042/">Prism exposure (program 1042)</a>: the slitless prism data on EDF-N.</li>
+<li><a href="../analysis/prism_trace_correction_fpa/">Prism trace correction, all detectors</a>: where the traces
+  really fall on the 18 detectors, and how stable they are.</li>
+<li><a href="../analysis/prism_spectra_1042/">Prism spectra of EDF-N stars</a>: extraction and flux calibration.</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>STScI, Roman Documentation (RDox), further pages:
+  <a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-multiaccum-ma-tables">MultiAccum tables</a>,
+  <a href="https://roman-docs.ipac.caltech.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/prism">prism</a>,
+  <a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/wfi-detectors/non-ideal-detector-effects">non-ideal detector effects</a>.</li>
+<li>STScI, romancal documentation:
+  <a href="https://roman-pipeline.readthedocs.io/en/latest/roman/ramp_fitting/ols-description.html">ramp fitting</a>,
+  <a href="https://roman-pipeline.readthedocs.io/en/latest/roman/references_general/references_general.html">data quality flags</a>.</li>
+<li>MAST, <a href="https://archive.stsci.edu/missions-and-data/roman/wfi-triplet-test-data">WFI triplet test data</a>
+  (reference pixels).</li>
+<li><a href="https://github.com/RomanSpaceTelescope/roman-technical-information">roman-technical-information</a>:
+  effective areas (v8, 2024-03-01), filter and disperser parameters.</li>
+<li>Anderson, R. E. &amp; Gordon, K. D. 2011, PASP 123, 1237, optimal cosmic-ray detection for nondestructive read ramps (<a href="https://doi.org/10.1086/662593">doi.org</a>)<ul>
+<li>Born, M. &amp; Wolf, E. 1999, <em>Principles of Optics</em>, 7th ed., Cambridge University Press (<a href="https://doi.org/10.1017/CBO9781139644181">doi.org</a>)</li>
+<li>Bray, E., et al. 2024, JATIS 10, 014003, spectral characterization of the Grism and Prism slitless spectrometers for the Roman Space Telescope (<a href="https://doi.org/10.1117/1.JATIS.10.1.014003">doi.org</a>)</li>
+<li>Kümmel, M., et al. 2009, PASP 121, 59, the slitless spectroscopy data extraction software aXe (<a href="https://doi.org/10.1086/596715">doi.org</a>)</li>
+<li>Mosby, G., Jr., et al. 2020, JATIS 6, 046001, the H4RG-10 detectors of the Roman WFI (<a href="https://doi.org/10.1117/1.JATIS.6.4.046001">doi.org</a>)</li>
+<li>Offenberg, J. D., et al. 2001, PASP 113, 240, validation of up-the-ramp sampling with cosmic-ray rejection on infrared detectors (<a href="https://doi.org/10.1086/318615">doi.org</a>)</li>
+<li>STScI 2026d, <em>Exposure Pipeline</em>, Roman documentation (RDox), Roman WFI data pipelines (<a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026e, <em>WFI Quick Reference</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026f, <em>WFI Optical Elements</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-optical-elements">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026g, <em>Description of the WFI</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/description-of-the-wfi">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026h, <em>Coordinate Systems</em>, Roman documentation (RDox), Data Handbook (<a href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/coordinate-systems">roman-docs.stsci.edu</a>)</li>
+<li>Spergel, D., et al. 2015, <em>Wide-Field InfrarRed Survey Telescope-Astrophysics Focused Telescope Assets WFIRST-AFTA 2015 Report</em>, arXiv:1503.03757 (<a href="https://arxiv.org/abs/1503.03757">arxiv.org</a>)</li>
+<li>Tokunaga, A. T. &amp; Vacca, W. D. 2005, PASP 117, 421, the Mauna Kea Observatories near-infrared filter set. III. Isophotal wavelengths and absolute calibration (<a href="https://doi.org/10.1086/429382">doi.org</a>)</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../products/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Calibration products and how to use them">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Calibration products and how to use them
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../datasets/roman_comm_cat/" class="md-footer__link md-footer__link--next" aria-label="Next: roman-comm-cat v0.1">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                roman-comm-cat v0.1
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Made with <a href="https://marimobook.org" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true" style="vertical-align:-0.18em;margin-right:0.35em"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M30 35 L49 52 L49 67 Q39.5 67 30 59 Z" fill="currentColor"></path><path d="M70 35 L51 52 L51 67 Q60.5 67 70 59 Z" fill="currentColor"></path></svg>Marimo-Book</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "toc.follow", "navigation.indexes"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../javascripts/mathjax.js?v=0.1.48"></script>
+      
+        <script src="../javascripts/marimo_book.js?v=0.1.48" defer></script>
+      
+    
+  </body>
+</html>

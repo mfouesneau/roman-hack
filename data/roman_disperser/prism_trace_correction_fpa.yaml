@@ -1,0 +1,304 @@
+roman_disperser_trace_correction:
+  base_model: Roman_prism_OpticalModel_v0.8.yaml
+  base_sha256: e729a0837eeb489e677ff0920d040d0c03b6f5767540f300d1bcaa7d64789d90
+  order: '1'
+  valid_sca:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  map_coefficient_deltas:
+    convention: add to optical_model.orders[order].xmap_ij_coeff / ymap_ij_coeff; key 'i,j' multiplies xfpa**i *
+      yfpa**j (deg); values in mm per deg**(i+j)
+    poly_order: 4
+    xmap_ij_coeff:
+      0,0: 0.3459465701623619
+      0,1: -0.12755087147732475
+      0,2: -0.01698340400206073
+      0,3: -0.16294641201692606
+      0,4: -0.6228440646188095
+      1,0: 0.547157477081635
+      1,1: 15.584285001983906
+      1,2: -17.010247982570792
+      1,3: 1.9532427947306739
+      2,0: 0.029953956702106342
+      2,1: 0.027320101340861377
+      2,2: 0.09950865755713806
+      3,0: -16.02790749608398
+      3,1: 2.118812762136762
+      4,0: -0.028993090264610482
+    ymap_ij_coeff:
+      0,0: 0.2185922530082562
+      0,1: -7.112187242185831
+      0,2: 23.967545190015592
+      0,3: -16.994792493847292
+      0,4: 7.256975773931019
+      1,0: 0.12180166047107602
+      1,1: -0.014177202419340328
+      1,2: 0.515184789110003
+      1,3: 1.233158995740586
+      2,0: 7.743985155167805
+      2,1: -17.383834353412972
+      2,2: 2.478437767112732
+      3,0: -0.004098619162595969
+      3,1: 0.14581364573790068
+      4,0: 1.0996117886023744
+  per_sca:
+    1:
+      n_stars: 47
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.855
+        dy: 2.789
+      residual_to_final_model_pix:
+        dx_median: -0.059
+        dx_nmad: 0.091
+        dy_median: 0.059
+        dy_nmad: 0.394
+    2:
+      n_stars: 35
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.628
+        dy: 2.819
+      residual_to_final_model_pix:
+        dx_median: 0.058
+        dx_nmad: 0.066
+        dy_median: 0.27
+        dy_nmad: 0.439
+    3:
+      n_stars: 52
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.411
+        dy: 3.451
+      residual_to_final_model_pix:
+        dx_median: 0.006
+        dx_nmad: 0.059
+        dy_median: -0.094
+        dy_nmad: 0.516
+    4:
+      n_stars: 54
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.371
+        dy: 2.14
+      residual_to_final_model_pix:
+        dx_median: 0.032
+        dx_nmad: 0.092
+        dy_median: -0.027
+        dy_nmad: 0.615
+    5:
+      n_stars: 37
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.31
+        dy: 3.613
+      residual_to_final_model_pix:
+        dx_median: -0.029
+        dx_nmad: 0.069
+        dy_median: -0.13
+        dy_nmad: 0.666
+    6:
+      n_stars: 52
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.458
+        dy: 3.578
+      residual_to_final_model_pix:
+        dx_median: -0.04
+        dx_nmad: 0.07
+        dy_median: -0.052
+        dy_nmad: 0.473
+    7:
+      n_stars: 59
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.3
+        dy: 2.336
+      residual_to_final_model_pix:
+        dx_median: 0.004
+        dx_nmad: 0.087
+        dy_median: -0.047
+        dy_nmad: 0.474
+    8:
+      n_stars: 56
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.231
+        dy: 2.215
+      residual_to_final_model_pix:
+        dx_median: -0.007
+        dx_nmad: 0.111
+        dy_median: 0.156
+        dy_nmad: 0.526
+    9:
+      n_stars: 37
+      passed_quality_cut: true
+      start: focal-plane fit to the other detectors
+      coarse_plane_scatter_pix:
+        dx: 2.523
+        dy: 4.496
+      residual_to_final_model_pix:
+        dx_median: 0.046
+        dx_nmad: 0.13
+        dy_median: -0.245
+        dy_nmad: 0.942
+    10:
+      n_stars: 44
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.615
+        dy: 4.087
+      residual_to_final_model_pix:
+        dx_median: 0.025
+        dx_nmad: 0.073
+        dy_median: -0.054
+        dy_nmad: 0.427
+    11:
+      n_stars: 49
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.474
+        dy: 2.268
+      residual_to_final_model_pix:
+        dx_median: 0.029
+        dx_nmad: 0.059
+        dy_median: 0.195
+        dy_nmad: 0.352
+    12:
+      n_stars: 28
+      passed_quality_cut: true
+      start: focal-plane fit to the other detectors
+      coarse_plane_scatter_pix:
+        dx: 2.007
+        dy: 2.662
+      residual_to_final_model_pix:
+        dx_median: 0.023
+        dx_nmad: 0.048
+        dy_median: -0.104
+        dy_nmad: 0.49
+    13:
+      n_stars: 44
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.692
+        dy: 2.265
+      residual_to_final_model_pix:
+        dx_median: 0.002
+        dx_nmad: 0.097
+        dy_median: 0.005
+        dy_nmad: 0.578
+    14:
+      n_stars: 44
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.61
+        dy: 3.061
+      residual_to_final_model_pix:
+        dx_median: 0.09
+        dx_nmad: 0.068
+        dy_median: 0.105
+        dy_nmad: 0.558
+    15:
+      n_stars: 44
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.562
+        dy: 3.903
+      residual_to_final_model_pix:
+        dx_median: -0.013
+        dx_nmad: 0.069
+        dy_median: -0.006
+        dy_nmad: 0.445
+    16:
+      n_stars: 46
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.226
+        dy: 0.971
+      residual_to_final_model_pix:
+        dx_median: 0.007
+        dx_nmad: 0.079
+        dy_median: 0.003
+        dy_nmad: 0.566
+    17:
+      n_stars: 34
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 2.745
+        dy: 3.713
+      residual_to_final_model_pix:
+        dx_median: -0.007
+        dx_nmad: 0.088
+        dy_median: -0.155
+        dy_nmad: 0.69
+    18:
+      n_stars: 50
+      passed_quality_cut: true
+      start: model-free regional ridges
+      coarse_plane_scatter_pix:
+        dx: 1.98
+        dy: 2.284
+      residual_to_final_model_pix:
+        dx_median: -0.03
+        dx_nmad: 0.136
+        dy_median: 0.016
+        dy_nmad: 0.38
+  provenance:
+    exposure: r0104201001001001001 (all 18 detectors), program 1042
+    catalogue: roman-comm-cat v0.1 edfn (positions, F146 magnitudes)
+    stars: is_star, not saturated, F146 < 20.5, no source brighter than F146 + 2.5 within 12 px across / 260 px
+      along the dispersion
+    method: 'stage 1: per-star shifts from roman_hack.prism.register_traces started from model-free planes (roman_hack.prism.start_planes)
+      or, for detectors failing the quality cut (plane scatter < 4.0 px across, < 5.0 px along), from the focal-plane
+      fit to the others; focal-plane polynomial of order 3. Stage 2: sub-pixel residuals against the stage-1 model
+      (Gaussian fit to the pooled cross-dispersion profile over 0.85-1.7 um; red sensitivity cut-off with 3-point
+      centroid refinement), added to the stage-1 shifts; polynomial of total order 4 in (xfpa, yfpa) fitted with
+      3-sigma clipping; order = lowest whose leave-one-detector-out NMAD is within 0.05 px of the best in both axes'
+    order_selection_leave_one_detector_out_nmad_pix:
+      2:
+        dx: 26.996
+        dy: 15.735
+      3:
+        dx: 0.371
+        dy: 0.754
+      4:
+        dx: 0.123
+        dy: 0.661
+      5:
+        dx: 0.124
+        dy: 0.617
+    residual_scatter_pix:
+      dx: 0.082
+      dy: 0.499
+    code: scripts/build_prism_correction_fpa.py; trace model via ivastar/roman_disperser@6d19a207f287544c509b3bce92a8e93ca40b3d28

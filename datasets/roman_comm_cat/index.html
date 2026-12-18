@@ -1,0 +1,2369 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.">
+      
+      
+      
+      
+        <link rel="prev" href="../../roman_wfi/">
+      
+      
+        <link rel="next" href="../roman_comm_cat_cosmos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>roman-comm-cat v0.1 - Roman hack day 2026 (MPIA)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=0.1.48">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#roman-comm-cat-v01-roman-wfi-commissioning-source-catalogues" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-header__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Roman hack day 2026 (MPIA)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              roman-comm-cat v0.1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-nav__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Roman hack day 2026 (MPIA)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roman hack day 2026 (MPIA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results recap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration products and how to use them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roman_wfi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notation and units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-catalogues-were-made-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the catalogues were made (summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#columns-main-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns (main groups)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Columns (main groups)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-flag-bits-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source flag bits (flags)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-clean-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A clean sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#galactic-extinction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Galactic extinction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roman_comm_cat_cosmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSMOS: first look
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mast_l2_prism_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism exposure (program 1042)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_trace_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, SCA 1 (roman_disperser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_trace_correction_fpa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_stability_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace stability across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_spectra_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra of EDF-N stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_spectra_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_repeats_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeat prism spectra across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_calibration_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_ripple_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/prism_ripple_stars_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drifting ripple, star by star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/cosmos_f158_vs_h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F158 against UltraVISTA H (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/cosmos_is_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How clean is is_star (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/roman_hack/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman_hack
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    roman_hack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalogues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/disperser_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    disperser_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/photometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    photometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism_correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/repeats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    repeats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/ripple_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ripple_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/spectra_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spectra_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/synphot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    synphot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notation and units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-catalogues-were-made-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the catalogues were made (summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#columns-main-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns (main groups)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Columns (main groups)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-flag-bits-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source flag bits (flags)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-clean-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A clean sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#galactic-extinction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Galactic extinction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Roman hack day 2026 (MPIA)
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Datasets
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="roman-comm-cat-v01-roman-wfi-commissioning-source-catalogues">roman-comm-cat v0.1: Roman WFI commissioning source catalogues<a class="headerlink" href="#roman-comm-cat-v01-roman-wfi-commissioning-source-catalogues" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">BLUF / TL;DR</p>
+<p>Five multi-band source catalogues (Parquet, 1.79 GB in total, about 5.2 million
+sources) built by Tom Harvey (MPIA) from the Roman WFI commissioning data that STScI released on
+8 December 2026. They give total and aperture fluxes in nJy for the 2 to 6 Roman bands in each field,
+plus ground-based bands in COSMOS and EDF-N, flags and eazy-py photo-z
+(<a href="https://doi.org/10.1086/591786">Brammer et al. 2008</a>). They are <strong>not an official STScI
+product</strong>. Start any selection from <code>use_phot</code> and <code>use_&lt;band&gt;</code>, and read <a href="#known-problems">Known problems</a>
+before using them for science.</p>
+</div>
+<ul>
+<li>Source: <a href="https://s3.nexus.mpcdf.mpg.de/roman-commissioning/catalogues/v0.1/index.html">https://s3.nexus.mpcdf.mpg.de/roman-commissioning/catalogues/v0.1/index.html</a></li>
+<li>Upstream README (authoritative): <code>README.md</code> in the same folder; cached at <code>data/roman-comm-cat/v0.1/README.md</code>.</li>
+<li>Licence: CC BY 4.0 (external-band columns also carry the surveys' acknowledgement requirements).</li>
+<li>Analysis: <a href="../roman_comm_cat_cosmos/">COSMOS first look</a> (notebook <code>docs/datasets/roman_comm_cat_cosmos.py</code>).</li>
+</ul>
+<h2 id="notation-and-units">Notation and units<a class="headerlink" href="#notation-and-units" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>symbol / column</th>
+<th>meaning</th>
+<th>unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;b&gt;</code></td>
+<td>Roman band: F062, F087, F106, F129, F146, F158, F184, F213 (name = central wavelength in 10 nm)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;e&gt;</code></td>
+<td>external band, e.g. <code>hsc_g</code>, <code>megacam_u</code>, <code>vista_ks</code> (COSMOS, EDF-N only)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>flux_*</code>, <code>err_*</code></td>
+<td><strong>observed</strong> flux and 1σ error, <em>not</em> corrected for Galactic extinction</td>
+<td>nJy</td>
+</tr>
+<tr>
+<td>AB magnitude</td>
+<td><span class="arithmatex">\(m_\mathrm{AB} = 31.4 - 2.5\log_{10}(f/\mathrm{nJy})\)</span>, zero point 3631 Jy (<a href="https://doi.org/10.1086/160817">Oke &amp; Gunn 1983</a>)</td>
+<td>mag</td>
+</tr>
+<tr>
+<td><code>ra</code>, <code>dec</code></td>
+<td>ICRS, detection centroid, tied to Gaia DR3 (<a href="https://doi.org/10.1051/0004-6361/202243940">Gaia Collaboration: Vallenari et al. 2023</a>)</td>
+<td>deg (float64)</td>
+</tr>
+<tr>
+<td><code>ebv_sf11</code></td>
+<td><span class="arithmatex">\(E(B-V)\)</span> at the source, SFD98 (<a href="https://doi.org/10.1086/305772">Schlegel, Finkbeiner &amp; Davis 1998</a>) × 0.86 (<a href="https://doi.org/10.1088/0004-637X/737/2/103">Schlafly &amp; Finkbeiner 2011</a>)</td>
+<td>mag</td>
+</tr>
+<tr>
+<td>NMAD</td>
+<td>normalised median absolute deviation, <span class="arithmatex">\(1.4826\times\)</span> the median of <span class="arithmatex">\(\lvert x - \mathrm{median}(x)\rvert\)</span>: equal to σ for a Gaussian, insensitive to outliers</td>
+<td>as <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><code>A_&lt;b&gt;</code></td>
+<td><em>estimated</em> Galactic extinction in band <span class="arithmatex">\(b\)</span>, given on the side and <strong>not applied</strong> to any flux; see <a href="#galactic-extinction">Galactic extinction</a></td>
+<td>mag</td>
+</tr>
+</tbody>
+</table>
+<p>All other floats are float32.</p>
+<h2 id="access">Access<a class="headerlink" href="#access" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;base&gt;/&lt;field&gt;/&lt;field&gt;_roman_comm_cat_v0.1.parquet   catalogue, one row per source
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&lt;base&gt;/&lt;field&gt;/&lt;field&gt;_columns.csv                   column, unit, dtype, description
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>&lt;base&gt;/MANIFEST.tsv                                  path, size, SHA-256
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>&lt;base&gt;/coadd_urls.txt                                795 co-add ASDF tiles (3.5 TB, Globus HTTPS)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>base = https://s3.nexus.mpcdf.mpg.de/roman-commissioning/catalogues/v0.1
+</span></code></pre></div>
+<p>Plain HTTPS, no authentication. We cache under <code>data/roman-comm-cat/v0.1/&lt;field&gt;/</code> and check SHA-256
+against <code>MANIFEST.tsv</code>. Polars reads the files directly (<code>pl.read_parquet</code> / <code>pl.scan_parquet</code>);
+<code>astropy.table.Table.read</code> also picks up units and descriptions from the Parquet metadata.</p>
+<h2 id="fields">Fields<a class="headerlink" href="#fields" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>target</th>
+<th>programs</th>
+<th>Roman bands</th>
+<th>external</th>
+<th>median exp./band</th>
+<th>area deg²</th>
+<th>sources</th>
+<th>PSF-matched to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a3128_1061</td>
+<td>Abell 3128</td>
+<td>1061</td>
+<td>F062 F106 F146 F158 F213</td>
+<td>none</td>
+<td>24 (F062), 12</td>
+<td>0.49</td>
+<td>511,536</td>
+<td>F213</td>
+</tr>
+<tr>
+<td>cosmos_1049</td>
+<td>COSMOS</td>
+<td>1049</td>
+<td>F062 F158</td>
+<td>CFHT u u*, HSC grizy, UltraVISTA YJHKs</td>
+<td>6</td>
+<td>0.79</td>
+<td>283,635</td>
+<td>F158</td>
+</tr>
+<tr>
+<td>edfn</td>
+<td>Euclid Deep Field N</td>
+<td>1042, 1043</td>
+<td>F062 F146 F184</td>
+<td>CFHT u, HSC grizy</td>
+<td>5</td>
+<td>1.43</td>
+<td>473,746</td>
+<td>F184</td>
+</tr>
+<tr>
+<td>edfs_1062</td>
+<td>Euclid Deep Field S</td>
+<td>1062</td>
+<td>F062 F087 F106 F129 F158 F184</td>
+<td>none</td>
+<td>6</td>
+<td>0.73</td>
+<td>1,085,141</td>
+<td>F184</td>
+</tr>
+<tr>
+<td>pfac_1084</td>
+<td>PFAC deep field</td>
+<td>1084, 1088</td>
+<td>F087 F106 F129 F158 F184</td>
+<td>none</td>
+<td>3 to 13</td>
+<td>2.15</td>
+<td>2,820,662</td>
+<td>F184 (F158)</td>
+</tr>
+</tbody>
+</table>
+<p>External surveys: COSMOS (<a href="https://doi.org/10.1086/516585">Scoville et al. 2007</a>) with UltraVISTA
+(<a href="https://doi.org/10.1051/0004-6361/201219507">McCracken et al. 2012</a>) on the VISTA telescope
+(<a href="https://doi.org/10.1051/0004-6361/201424973">Sutherland et al. 2015</a>) and the Hyper Suprime-Cam
+Subaru Strategic Program (<a href="https://doi.org/10.1093/pasj/psx066">Aihara et al. 2018</a>);
+<a href="https://doi.org/10.1051/0004-6361/202450810">Euclid Collaboration: Mellier et al. (2025)</a> describe the Euclid Deep Fields.
+"PSF-matched to" names the band whose point-spread function (PSF) the other bands' images are degraded to
+before aperture photometry, so that a fixed aperture collects the same fraction of a source's light in
+every band.</p>
+<p>5σ point-source depths (0.5″ native aperture / encircled energy, AB) range from 25.2 (EDF-N F184) to
+27.9 (A3128 F062); COSMOS is the shallowest field (F062 25.8, F158 25.3). The depth is the magnitude of
+a point source measured at S/N = 5 in a 0.5″ aperture, scaled to its total flux with the fraction of the
+PSF that the aperture encloses (encircled energy). Extended galaxies spread their light over more pixels,
+and so more noise, and reach S/N = 5 at brighter magnitudes. Depth varies with <code>nexp_&lt;b&gt;</code>: for
+background-limited data the noise falls about as <span class="arithmatex">\(1/\sqrt{N}\)</span> with the number <span class="arithmatex">\(N\)</span> of exposures, so the 5σ
+depth gains <span class="arithmatex">\(1.25\log_{10}N\)</span> mag.</p>
+<h2 id="how-the-catalogues-were-made-summary">How the catalogues were made (summary)<a class="headerlink" href="#how-the-catalogues-were-made-summary" title="Permanent link">&para;</a></h2>
+<p><img alt="How roman-comm-cat v0.1 was built" src="../../images/comm_cat_pipeline.svg" /></p>
+<p><em>Figure source: <code>scripts/build_figures.py</code>.</em></p>
+<p>The pipeline detects sources in two passes (<code>det_mode</code>): a "cold" pass with little deblending keeps bright
+galaxies whole, and a "hot" pass with strong deblending finds faint sources and splits close neighbours.
+The GEMS survey (<a href="https://doi.org/10.1086/420885">Rix et al. 2004</a>), for example, used such cold/hot detection.
+Total fluxes start from an elliptical aperture scaled to the Kron radius, the first moment of the light
+profile (<a href="https://doi.org/10.1086/190669">Kron 1980</a>;
+<a href="https://doi.org/10.1051/aas:1996164">Bertin &amp; Arnouts 1996</a>), which holds most of a galaxy's light.
+<code>tot_corr</code> is the aperture correction: the factor that adds the light of a point source that falls outside
+that aperture, computed from the PSF model. Because it is PSF-based, it does not recover a galaxy's own
+light in extended wings beyond the aperture, so galaxy totals are biased low (see
+<a href="#known-problems">Known problems</a>).</p>
+<p>Colours should come from the PSF-matched apertures (<code>flux_aper_0p5_&lt;b&gt;</code>, <code>flux_aper_1_&lt;b&gt;</code>), since
+<code>tot_corr</code> is the same in every band. For stars and unresolved sources use the native point-source total
+<code>flux_nat_tot_0p5_&lt;b&gt;</code>.</p>
+<h2 id="columns-main-groups">Columns (main groups)<a class="headerlink" href="#columns-main-groups" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Per source: <code>id</code>, <code>ra</code>, <code>dec</code>, <code>tile_id</code>, <code>det_mode</code> (cold/hot); flags <code>flags</code> + booleans
+  (<code>flag_edge</code>, <code>flag_lowexp</code>, <code>flag_star_halo</code>, <code>flag_star_spike</code>, <code>flag_artefact</code>, <code>flag_saturated</code>,
+  <code>flag_sharp</code>, <code>flag_bkg</code>, <code>flag_blend</code>), <code>use_phot</code>, <code>group_size</code>; stars <code>is_star</code>, <code>star_bits</code>,
+  <code>conc_ref</code>; shape <code>flux_radius_50_K</code>, <code>kron_a</code>, <code>kron_b</code>, <code>det_theta</code>; <code>use_aper</code>, <code>use_circle</code>,
+  <code>tot_corr</code>; <code>n_bands</code>, <code>nexp_det</code>, <code>ebv_sf11</code>.</li>
+<li>Per Roman band: <code>flux_tot_&lt;b&gt;</code>, <code>err_tot_&lt;b&gt;</code>, <code>flux_aper_{0p5,1}_&lt;b&gt;</code>, <code>err_aper_{0p5,1}_&lt;b&gt;</code>,
+  <code>flux_nat_tot_0p5_&lt;b&gt;</code>, <code>err_nat_0p5_&lt;b&gt;</code> (raw-aperture error: divide by <code>ee_nat_0p5</code> from the file
+  metadata), <code>A_&lt;b&gt;</code>, <code>nexp_&lt;b&gt;</code>, <code>flags_&lt;b&gt;</code>, <code>use_&lt;b&gt;</code>.</li>
+<li>Per external band: <code>flux_tot_&lt;e&gt;</code>, <code>err_tot_&lt;e&gt;</code>, <code>flux_pstot_&lt;e&gt;</code>, <code>err_pstot_&lt;e&gt;</code>, <code>tot_method_&lt;e&gt;</code>,
+  <code>covfrac_&lt;e&gt;</code>, <code>blend_ext_&lt;e&gt;</code>.</li>
+<li>Photo-z: <code>pz_fitted</code>, <code>pz_z_phot</code>, <code>pz_z_phot_chi2</code>, percentiles <code>pz_z_p{2p5,16,50,84,97p5}</code>,
+  <code>pz_nusefilt</code>, <code>pz_n_bands</code>, <code>pz_z_lowz</code>, <code>pz_z_highz</code>, <code>pz_delta_chi2_lowz</code>, <code>pz_p_z_gt_{4,6}</code>.</li>
+</ul>
+<p>The full per-field list is in <code>&lt;field&gt;_columns.csv</code> (105 to 146 columns).</p>
+<h3 id="source-flag-bits-flags">Source flag bits (<code>flags</code>)<a class="headerlink" href="#source-flag-bits-flags" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>bit</th>
+<th>name</th>
+<th>excludes from <code>use_phot</code></th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>edge</td>
+<td>yes</td>
+<td>within 0.5″ of the detection-coverage edge</td>
+</tr>
+<tr>
+<td>2</td>
+<td>lowexp</td>
+<td>no</td>
+<td>&lt; 2 exposures at the centre in a detection band</td>
+</tr>
+<tr>
+<td>4</td>
+<td>star_halo</td>
+<td>yes</td>
+<td>in a Gaia bright-star halo mask</td>
+</tr>
+<tr>
+<td>8</td>
+<td>star_spike</td>
+<td>yes</td>
+<td>in a diffraction-spike mask</td>
+</tr>
+<tr>
+<td>16</td>
+<td>badpix</td>
+<td>yes</td>
+<td>aperture pixels not covered by any detection band</td>
+</tr>
+<tr>
+<td>32</td>
+<td>blend</td>
+<td>no</td>
+<td>hot detections inside the cold segment, or neighbour within one Kron radius</td>
+</tr>
+<tr>
+<td>64</td>
+<td>artefact</td>
+<td>yes</td>
+<td>near a small coverage hole</td>
+</tr>
+<tr>
+<td>128</td>
+<td>bkg</td>
+<td>no</td>
+<td>local background off by &gt; 5 NMAD</td>
+</tr>
+<tr>
+<td>256</td>
+<td>kron</td>
+<td>no</td>
+<td>unphysical Kron radius / Kron flux not used</td>
+</tr>
+<tr>
+<td>512</td>
+<td>sharp</td>
+<td>yes</td>
+<td>more compact than the PSF (hot pixel, CR residual)</td>
+</tr>
+<tr>
+<td>1024</td>
+<td>manual</td>
+<td>yes</td>
+<td>manual mask</td>
+</tr>
+<tr>
+<td>2048</td>
+<td>nophot</td>
+<td>yes</td>
+<td>no band passes its band-level test</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>ebv_high</td>
+<td>no</td>
+<td>E(B−V)_SFD &gt; 0.3</td>
+</tr>
+<tr>
+<td>8192</td>
+<td>truncated</td>
+<td>yes</td>
+<td>segment touches its tile's outer edge</td>
+</tr>
+<tr>
+<td>16384</td>
+<td>saturated</td>
+<td>yes</td>
+<td>saturated core in at least one band</td>
+</tr>
+</tbody>
+</table>
+<p>Per-band <code>flags_&lt;b&gt;</code>: 1 nocov, 2 lowexp, 4 edge, 8 badpix, 16 saturated, 32 outlier, 64 lossy, 128 nophot.</p>
+<h3 id="a-clean-sample">A clean sample<a class="headerlink" href="#a-clean-sample" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">clean</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"use_phot"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="o">&amp;</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"use_F158"</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="o">&amp;</span> <span class="o">~</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"flag_lowexp"</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="o">&amp;</span> <span class="o">~</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"is_star"</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"flux_tot_F158"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"err_tot_F158"</span><span class="p">))</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Also consider <code>nexp_&lt;b&gt;</code> ≥ 3, <code>flag_blend</code> / <code>group_size</code>, <code>flag_bkg</code>, and for external bands
+<code>covfrac_&lt;e&gt;</code> ≈ 1, <code>~blend_ext_&lt;e&gt;</code>, <code>tot_method_&lt;e&gt;</code>.</p>
+<h2 id="galactic-extinction">Galactic extinction<a class="headerlink" href="#galactic-extinction" title="Permanent link">&para;</a></h2>
+<p>Dust in the Milky Way absorbs and scatters starlight more at short wavelengths, so it both dims and
+reddens every extragalactic source behind it. The colour excess <span class="arithmatex">\(E(B-V)\)</span> measures the amount, and
+the extinction in a band is <span class="arithmatex">\(A_b = k_b\,E(B-V)\)</span>, where <span class="arithmatex">\(k_b\)</span> follows from the extinction curve; with
+<span class="arithmatex">\(R_V = A_V/E(B-V) = 3.1\)</span>, the average for diffuse Milky Way dust, <span class="arithmatex">\(k_b\)</span> falls from about 2.6 in F062 to
+0.36 in F213 (<a href="https://doi.org/10.1086/316293">Fitzpatrick 1999</a>; table below).</p>
+<p><strong>The catalogue fluxes are not corrected for Galactic extinction.</strong> Every <code>flux_*</code> column, Roman and
+external, is the observed flux. The release only <em>estimates</em> the extinction and gives it on the side, in
+two columns that nothing in the catalogue applies:</p>
+<ul>
+<li><code>ebv_sf11</code>: <span class="arithmatex">\(E(B-V)\)</span> at each source from the SFD98 map (<a href="https://doi.org/10.1086/305772">Schlegel, Finkbeiner &amp; Davis 1998</a>),
+  which converts far-infrared dust emission into reddening, rescaled by 0.86 (<a href="https://doi.org/10.1088/0004-637X/737/2/103">Schlafly &amp; Finkbeiner 2011</a>).</li>
+<li><code>A_&lt;b&gt;</code>: the extinction in Roman band <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(A_b = k_b \, E(B-V)\)</span>, with <span class="arithmatex">\(k_b\)</span> from the <a href="https://doi.org/10.1086/316293">Fitzpatrick (1999)</a>
+  curve with <span class="arithmatex">\(R_V = 3.1\)</span>.</li>
+</ul>
+<p>The one place the release itself corrects is its photo-z: it ran eazy-py on dereddened total fluxes,
+so the <code>pz_*</code> columns already include it. Anything else is up to the user:</p>
+<div class="arithmatex">\[
+m_{b,0} = m_b - A_b, \qquad f_{b,0} = f_b \, 10^{0.4 A_b}, \qquad
+(m_{b_1} - m_{b_2})_0 = m_{b_1} - m_{b_2} - (A_{b_1} - A_{b_2}).
+\]</div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">dereddened_F158</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"flux_tot_F158"</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="mf">0.4</span> <span class="o">*</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"A_F158"</span><span class="p">))</span>  <span class="c1"># nJy</span>
+</span></code></pre></div>
+<p><strong>Coefficients.</strong> <span class="arithmatex">\(k_b = A_b / E(B-V)\)</span>, measured as the median ratio of the two columns (the same in every field):</p>
+<table>
+<thead>
+<tr>
+<th>band</th>
+<th>F062</th>
+<th>F087</th>
+<th>F106</th>
+<th>F129</th>
+<th>F146</th>
+<th>F158</th>
+<th>F184</th>
+<th>F213</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(k_b\)</span></td>
+<td>2.598</td>
+<td>1.502</td>
+<td>1.067</td>
+<td>0.771</td>
+<td>0.740</td>
+<td>0.554</td>
+<td>0.438</td>
+<td>0.355</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size per field</strong> (min / median / max over all sources, read from the v0.1 files):</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th><span class="arithmatex">\(E(B-V)\)</span></th>
+<th><span class="arithmatex">\(A_{\rm F062}\)</span> (or bluest band)</th>
+<th><span class="arithmatex">\(A\)</span> in the reddest band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a3128_1061</td>
+<td>0.009 / 0.015 / 0.023</td>
+<td>F062: 0.024 to 0.059</td>
+<td>F213: 0.003 to 0.008</td>
+</tr>
+<tr>
+<td>cosmos_1049</td>
+<td>0.014 / 0.016 / 0.019</td>
+<td>F062: 0.035 to 0.049</td>
+<td>F158: 0.008 to 0.010</td>
+</tr>
+<tr>
+<td>edfn</td>
+<td>0.027 / 0.031 / 0.039</td>
+<td>F062: 0.069 to 0.102</td>
+<td>F184: 0.012 to 0.017</td>
+</tr>
+<tr>
+<td>edfs_1062</td>
+<td>0.004 / 0.006 / 0.010</td>
+<td>F062: 0.010 to 0.025</td>
+<td>F184: 0.002 to 0.004</td>
+</tr>
+<tr>
+<td>pfac_1084</td>
+<td>0.027 / 0.032 / 0.044</td>
+<td>F087: 0.041 to 0.066</td>
+<td>F184: 0.012 to 0.019</td>
+</tr>
+</tbody>
+</table>
+<p>Extinction is small in all five fields. It matters most for colours involving F062 in EDF-N
+(up to 0.1 mag) and for the bluest bands in PFAC.</p>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>No extinction columns for the external bands.</strong> COSMOS and EDF-N give no <code>A_&lt;e&gt;</code>; compute it
+  from <code>ebv_sf11</code> and the band's own coefficient before comparing Roman with ground-based colours.</li>
+<li><strong><code>A_&lt;b&gt;</code> = 0 means "no data", not "no dust".</strong> In PFAC, <code>A_&lt;b&gt;</code> is exactly 0 for every source with
+  no coverage in band <span class="arithmatex">\(b\)</span> (<code>nexp_&lt;b&gt;</code> = 0, <code>use_&lt;b&gt;</code> false): 1.4 million sources in F087, which covers
+  only the core. Use <code>use_&lt;b&gt;</code>, or compute <span class="arithmatex">\(k_b\,E(B-V)\)</span>, rather than reading those zeros as extinction values.</li>
+<li><code>ebv_high</code> (flag bit 4096) marks <span class="arithmatex">\(E(B-V)_\mathrm{SFD} &gt; 0.3\)</span>; no source in v0.1 comes close.</li>
+</ul>
+<h2 id="known-problems">Known problems<a class="headerlink" href="#known-problems" title="Permanent link">&para;</a></h2>
+<p>Summary of the upstream list (read the original for numbers):</p>
+<ul>
+<li><strong>Provisional PSF model</strong> (pre-flight core + model wing); aperture corrections and PSF matching depend on it.</li>
+<li><strong>Extended galaxies' totals biased low</strong>: <code>tot_corr</code> adds PSF light outside the Kron ellipse, not galaxy light.</li>
+<li><strong>Faint external totals are point-source totals</strong> (<code>tot_method_&lt;e&gt;</code> = 1; about half to two thirds of clean faint sources).</li>
+<li><strong>Star masks untuned</strong> (4.6 to 10.2 % of sources flagged); <strong>edge glints not flagged</strong>.</li>
+<li><strong>A3128 F213 background</strong> structure at detector edges; <strong>EDF-S F184</strong> possible sky offset near the field edge.</li>
+<li><strong>Spurious single-band sources</strong> where nexp ≤ 2 (transients, asteroids, persistence); check <code>nexp_&lt;b&gt;</code>.
+  With many exposures, the co-add rejects anything that appears in only one of them; with one or two, an
+  asteroid moving through the field, or a persistence afterimage (<a href="../../roman_wfi/">WFI overview</a>,
+  section 1), survives as a source.</li>
+<li><strong>Commissioning systematics</strong>: ice film (throughput −10 to −15 % in F062/F087, weekly flats), pointing
+  wobble, focus changes on 3, 8, 12 October; only one flux scale per epoch. A thin film of ice
+  grows on the cold detectors between decontaminations and dryouts; its changing thickness causes
+  "throughput variations that depend on wavelength and position on the detectors", as large as "10–15% in
+  the bluest filters (F062 and F087)" (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026, Commissioning Data Considerations</a>).</li>
+<li><strong>Official STScI L3 co-adds differ</strong> (signal-dependent weights: stars sharper but fainter by several %).</li>
+<li><strong>Photo-z</strong>: no prior, no zero-point tuning, no star/brown-dwarf templates; far too many z &gt; 6 solutions;
+  <strong>PFAC photo-z fail at z &lt; 1</strong> (median bias +0.70 in (1+z)). Use for selection only. Without a prior
+  (for example on the magnitude distribution of galaxies at each redshift), template fits often cannot
+  choose between low- and high-redshift solutions that fit the colours equally well
+  (<a href="https://doi.org/10.1086/591786">Brammer et al. 2008</a>); for example, a Balmer break at low z can mimic a
+  Lyman break at high z. Zero-point tuning corrects small offsets between bands that bias the fits.</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Aihara, H., et al. 2018, PASJ 70, S4, the Hyper Suprime-Cam SSP survey: overview and survey design (<a href="https://doi.org/10.1093/pasj/psx066">doi.org</a>)</li>
+<li>Bertin, E. &amp; Arnouts, S. 1996, A&amp;AS 117, 393, SExtractor (<a href="https://doi.org/10.1051/aas:1996164">doi.org</a>)</li>
+<li>Brammer, G. B., van Dokkum, P. G. &amp; Coppi, P. 2008, ApJ 686, 1503, EAZY photometric redshift code (<a href="https://doi.org/10.1086/591786">doi.org</a>)</li>
+<li>Euclid Collaboration: Mellier, Y., et al. 2025, A&amp;A 697, A1, <em>Euclid. I. Overview of the Euclid mission</em> (<a href="https://doi.org/10.1051/0004-6361/202450810">doi.org</a>)</li>
+<li>Fitzpatrick, E. L. 1999, PASP 111, 63, interstellar extinction curve (<a href="https://doi.org/10.1086/316293">doi.org</a>)</li>
+<li>Gaia Collaboration: Vallenari, A., et al. 2023, A&amp;A 674, A1, <em>Gaia Data Release 3</em> (<a href="https://doi.org/10.1051/0004-6361/202243940">doi.org</a>)</li>
+<li>Kron, R. G. 1980, ApJS 43, 305, photometry of a complete sample of faint galaxies (<a href="https://doi.org/10.1086/190669">doi.org</a>)</li>
+<li>McCracken, H. J., et al. 2012, A&amp;A 544, A156, UltraVISTA (<a href="https://doi.org/10.1051/0004-6361/201219507">doi.org</a>)</li>
+<li>Oke, J. B. &amp; Gunn, J. E. 1983, ApJ 266, 713, the AB magnitude system (<a href="https://doi.org/10.1086/160817">doi.org</a>)</li>
+<li>Rix, H.-W., et al. 2004, ApJS 152, 163, GEMS (<a href="https://doi.org/10.1086/420885">doi.org</a>)</li>
+<li>Schlafly, E. F. &amp; Finkbeiner, D. P. 2011, ApJ 737, 103, recalibration of the SFD dust map (<a href="https://doi.org/10.1088/0004-637X/737/2/103">doi.org</a>)</li>
+<li>Schlegel, D. J., Finkbeiner, D. P. &amp; Davis, M. 1998, ApJ 500, 525, maps of dust infrared emission for reddening (<a href="https://doi.org/10.1086/305772">doi.org</a>)</li>
+<li>Scoville, N., et al. 2007, ApJS 172, 1, the Cosmic Evolution Survey (COSMOS): overview (<a href="https://doi.org/10.1086/516585">doi.org</a>)</li>
+<li>Sutherland, W., et al. 2015, A&amp;A 575, A25, VISTA: design, technical overview and performance (<a href="https://doi.org/10.1051/0004-6361/201424973">doi.org</a>)</li>
+<li>STScI 2026, <em>Commissioning Data Considerations</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">roman-docs.stsci.edu</a>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../roman_wfi/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The Roman WFI (overview)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                The Roman WFI (overview)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../roman_comm_cat_cosmos/" class="md-footer__link md-footer__link--next" aria-label="Next: COSMOS: first look">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                COSMOS: first look
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Made with <a href="https://marimobook.org" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true" style="vertical-align:-0.18em;margin-right:0.35em"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M30 35 L49 52 L49 67 Q39.5 67 30 59 Z" fill="currentColor"></path><path d="M70 35 L51 52 L51 67 Q60.5 67 70 59 Z" fill="currentColor"></path></svg>Marimo-Book</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "toc.follow", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/mathjax.js?v=0.1.48"></script>
+      
+        <script src="../../javascripts/marimo_book.js?v=0.1.48" defer></script>
+      
+    
+  </body>
+</html>

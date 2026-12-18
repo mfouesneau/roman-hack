@@ -1,0 +1,2384 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.">
+      
+      
+      
+      
+        <link rel="prev" href="../prism_trace_correction/">
+      
+      
+        <link rel="next" href="../prism_stability_1042/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Prism trace correction, all detectors - Roman hack day 2026 (MPIA)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=0.1.48">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prism-trace-correction-for-the-whole-focal-plane" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-header__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Roman hack day 2026 (MPIA)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Prism trace correction, all detectors
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-nav__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Roman hack day 2026 (MPIA)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roman hack day 2026 (MPIA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results recap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration products and how to use them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roman_wfi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat_cosmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSMOS: first look
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/mast_l2_prism_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism exposure (program 1042)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_trace_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, SCA 1 (roman_disperser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-ground-model-is-far-off-away-from-sca-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The ground model is far off away from SCA 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-registration-on-18-detectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Registration on 18 detectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-two-stages-why-stage-1-shifts-are-not-good-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Two stages: why stage-1 shifts are not good enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-plane-quadratic-or-one-polynomial-for-the-focal-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Plane, quadratic, or one polynomial for the focal plane
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stability-across-exposures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Stability across exposures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-wavelength-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The wavelength direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-where-the-shift-could-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Where the shift could come from
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-using-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Using it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caveats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_stability_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace stability across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra of EDF-N stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_repeats_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeat prism spectra across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_calibration_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_ripple_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_ripple_stars_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drifting ripple, star by star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_f158_vs_h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F158 against UltraVISTA H (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_is_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How clean is is_star (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/roman_hack/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman_hack
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    roman_hack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalogues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/disperser_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    disperser_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/photometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    photometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism_correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/repeats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    repeats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/ripple_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ripple_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/spectra_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spectra_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/synphot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    synphot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-ground-model-is-far-off-away-from-sca-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The ground model is far off away from SCA 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-registration-on-18-detectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Registration on 18 detectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-two-stages-why-stage-1-shifts-are-not-good-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Two stages: why stage-1 shifts are not good enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-plane-quadratic-or-one-polynomial-for-the-focal-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Plane, quadratic, or one polynomial for the focal plane
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stability-across-exposures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Stability across exposures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-wavelength-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The wavelength direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-where-the-shift-could-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Where the shift could come from
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-using-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Using it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caveats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Roman hack day 2026 (MPIA)
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../prism_trace_correction/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Analysis
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="prism-trace-correction-for-the-whole-focal-plane">Prism trace correction for the whole focal plane<a class="headerlink" href="#prism-trace-correction-for-the-whole-focal-plane" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">BLUF / TL;DR</p>
+<p>Away from detector 1, the ground prism model (v0.8) of <code>roman_disperser</code> misplaces prism traces by up to
+528 px along and
+258 px across the dispersion, far beyond the ±40 px search
+used on SCA 1. A model-free start (cross-correlating each image with spikes at the catalogue positions)
+finds the traces on all 18 detectors (812 stars; detectors
+9, 12 in a second pass). A coarse correction brings every trace within 1 px;
+sub-pixel measurements against it then give the final one: a polynomial of order 4 in focal-plane
+position, added to <code>xmap_ij_coeff</code> and <code>ymap_ij_coeff</code>, with a scatter of
+0.08 px across and
+0.50 px along. The order is chosen by cross-validation:
+leaving one detector out predicts it to 0.12 px across and 0.66 px
+along. Inside one detector the shift is curved: a plane leaves 1–3 px, a quadratic 0.1 px across.
+Tested on other exposures, the model holds across the dispersion; along it, the traces of the whole
+focal plane move together by up to about 3 px from exposure to exposure, so extractions need one
+along-dispersion offset per exposure (<a href="../prism_stability_1042/">stability page</a>). Along the
+wavelength direction, the observed traces tilt relative to the model by -0.22° to
++0.04° depending on the detector (at most 0.3 px at a trace end, per-detector
+median), and run 0.21 % longer. Neither fits the v0.8 format without a
+new per-detector term; both are below the trace width. The model replaces the SCA-1-only correction of the
+<a href="../prism_trace_correction/">previous page</a>.</p>
+</div>
+<p><strong>Inputs.</strong></p>
+<ul>
+<li>Prism exposure <code>r0104201001001001001</code> of program 1042 (all 18 detectors) and four repeats on detector WFI01, from MAST
+  (<code>scripts/fetch_mast_1042.py</code>). The exposures are described on the
+  <a href="../../datasets/mast_l2_prism_1042/">prism exposure page</a>.</li>
+<li>EDF-N catalogue (roman-comm-cat v0.1): positions and F146 magnitudes.</li>
+<li>Prism optical model <code>Roman_prism_OpticalModel_v0.8.yaml</code> and
+  <a href="https://github.com/ivastar/roman_disperser">roman_disperser</a> at commit <code>6d19a20</code>.</li>
+<li>The way pixel shifts become map coefficients is on the <a href="../prism_trace_correction/">SCA 1 correction page</a>.</li>
+<li>Products, regenerated deterministically by <code>scripts/build_prism_correction_fpa.py</code> in
+  <code>products/roman_disperser/</code>: <code>prism_registration_1042.parquet</code> (stage-1 per-star shifts),
+  <code>prism_residuals_1042.parquet</code> (sub-pixel residuals against the final model, per star and per wavelength
+  segment), <code>prism_trace_correction_fpa.yaml</code> (the correction record),
+  <code>Roman_prism_OpticalModel_v0.8_fpacorr.yaml</code> (the corrected model) and
+  <code>prism_registration_1042_validation.parquet</code> (the re-registration check).</li>
+</ul>
+<p><strong>Notation and units.</strong> <span class="arithmatex">\((x, y)\)</span>: 0-based detector pixels of the direct position from the Level 2 GWCS;
+<span class="arithmatex">\(y\)</span> runs along the dispersion, red at low <span class="arithmatex">\(y\)</span>. <span class="arithmatex">\(\Delta x\)</span>, <span class="arithmatex">\(\Delta y\)</span>: observed trace position minus the
+ground model, in pixels (<span class="arithmatex">\(\Delta y\)</span> anchored on the red sensitivity cut-off). Residuals: the same against
+the corrected model. Pixel planes <span class="arithmatex">\(\Delta = a + b\,\hat x + c\,\hat y\)</span> with <span class="arithmatex">\(\hat x = (x - 2043.5)/2044\)</span>,
+<span class="arithmatex">\(\hat y = (y - 2043.5)/2044\)</span>. <span class="arithmatex">\((\xi, \eta)\)</span>: focal-plane position in degrees from the linear detector
+mapping of <code>roman_disperser</code> (plate scale 100 px/mm, 0.11 arcsec/px, the nominal WFI pixel scale of
+<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/description-of-the-wfi">STScI 2026g</a>). <span class="arithmatex">\(X_{ij}\)</span>, <span class="arithmatex">\(Y_{ij}\)</span>: the model's
+<code>xmap_ij_coeff</code> and <code>ymap_ij_coeff</code>, in mm. Tilt: <span class="arithmatex">\(\arctan(\mathrm{d}\Delta x/\mathrm{d}y)\)</span> along the
+trace, in degrees. Scatters (NMAD) are <span class="arithmatex">\(1.4826\times\)</span> the median absolute deviation.</p>
+<h2 id="1-the-ground-model-is-far-off-away-from-sca-1">1. The ground model is far off away from SCA 1<a class="headerlink" href="#1-the-ground-model-is-far-off-away-from-sca-1" title="Permanent link">&para;</a></h2>
+<p>On SCA 1 the model is wrong by tens of pixels, and a search of ±40 px around each star's predicted trace
+finds the real one. On other detectors this search finds nothing, or a neighbour's trace. To find the
+traces without trusting the model, we cross-correlate each image with a map of spikes at the
+catalogue positions of stars brighter than F146 = 20.5. Traces of many stars at the same offset from their
+direct positions add up to a vertical ridge in the correlation map, wherever the model puts them. The ridge
+peaks 52 px (calibrated on SCA 1) below the 1.2 µm point of the trace.</p>
+<p>The figure compares SCA 1 with SCA 6, each for the stars in one sixteenth of the detector (the box with the
+strongest ridge among those that agree, see below). The cross marks the ridge position the ground model
+predicts.</p>
+<div class="marimo-book-output"><img src="../../assets/img/8e2354f921a3de953f1a0d6394c55750f4e37b76268d6389a195ca701e1f1915.webp" loading="lazy" decoding="async" width="1600" height="773" /></div>
+
+<p>On SCA 1 the ridge is 32 px from the model's prediction; on SCA 6 it is 340 px away.
+Not every box gives the right ridge: on SCA 1, 6 of 13 usable boxes
+agree, and the others lock on structure hundreds of pixels away (dense fields, bright neighbours).</p>
+<p><code>roman_hack.prism.start_planes</code> runs this on a 4 × 4 grid of boxes per detector (at least 10 stars and a
+ridge of 8σ per box). A box can lock on unrelated structure, so the code fits the start planes to the
+largest set of boxes that agree within 25 px across and 40 px along, trying all triplets of boxes. The
+per-star registration then starts from these planes with a ±20 px search; its first pass along the
+dispersion fits the plane with RANSAC (random sample consensus: fit many minimal subsets of stars and
+keep the plane that most stars agree with, <a href="https://doi.org/10.1145/358669.358692">Fischler &amp; Bolles 1981</a>), because a misplaced start can leave
+more wrong edges than right.
+A detector passes if its per-star scatter about its planes is below 4 px across and 5 px along. Those
+that fail (or have too few usable boxes) get a second pass, started from the stage-1 focal-plane fit to the
+detectors that passed.</p>
+<h2 id="2-registration-on-18-detectors">2. Registration on 18 detectors<a class="headerlink" href="#2-registration-on-18-detectors" title="Permanent link">&para;</a></h2>
+<p>Stage 1 measures each star with <code>roman_hack.prism.register_traces</code> and fits planes per detector. The table gives the per-star scatter about each detector's planes and the pass that produced it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">SCA</th>
+<th style="text-align: right;">stars</th>
+<th style="text-align: right;">scatter Δx [pix]</th>
+<th style="text-align: right;">scatter Δy [pix]</th>
+<th style="text-align: center;">passed</th>
+<th style="text-align: left;">pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">2.79</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">2.63</td>
+<td style="text-align: right;">2.82</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">2.14</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">3.61</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">3.58</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">2.21</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">4.09</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">1.47</td>
+<td style="text-align: right;">2.27</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">2.26</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">3.06</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: right;">3.71</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.98</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">1 (model-free)</td>
+</tr>
+</tbody>
+</table>
+<p>The map shows every registered star at its focal-plane position, coloured by its final (sub-pixel, §3)
+shift relative to the ground model, and by the tilt of its trace relative to the corrected model (§7).
+The shifts change smoothly across the whole focal plane, also across the gaps between detectors: they come
+from one smooth field, which a polynomial over the focal plane can describe. The tilt does not: it changes
+from one detector to the next.</p>
+<div class="marimo-book-output"><img src="../../assets/img/e8cbaa19e4754519137c5200b782aeabaebd5846ed8503d152e0f4c4791a0311.webp" loading="lazy" decoding="async" width="1600" height="400" /></div>
+
+<h2 id="3-two-stages-why-stage-1-shifts-are-not-good-enough">3. Two stages: why stage-1 shifts are not good enough<a class="headerlink" href="#3-two-stages-why-stage-1-shifts-are-not-good-enough" title="Permanent link">&para;</a></h2>
+<p>Stage 1 fits an order-3 polynomial to the per-star shifts of <code>register_traces</code>. That brings every trace
+within about 1 px of the model, but its per-star shifts have two defects:</p>
+<ul>
+<li><strong>Pixel locking across.</strong> <code>register_traces</code> shifts the model trace and sums the image along it with
+  bilinear interpolation. That score is piecewise linear in the shift, with kinks where the trace crosses
+  pixel boundaries. On detectors where the trace is nearly vertical (SCA 1: less than 1.5 px across over
+  its length), all kinks coincide and the maximum locks to the pixel grid.</li>
+<li><strong>Window clipping.</strong> After the first pass, the search for each star covers ±3 px (across) and ±20 px
+  (along) around its detector's plane. Where the true shift bends away from the plane by more than that, near
+  the corners, the star sits at the window edge.</li>
+</ul>
+<p>Stage 2 measures the residuals against the stage-1 model, where they are below 1 px and no window limits
+them, with sub-pixel estimators: across, a Gaussian fit to the cross-dispersion profile pooled over all rows
+of the trace (<code>roman_hack.prism.cross_dispersion_centre</code>); along, the red sensitivity cut-off with a
+centroid refinement of the steepest step. The stage-1 shift plus the residual is the final shift.</p>
+<p>The figure shows both defects. Left: the sub-pixel phase of the across shift on SCA 1. Right: stage-1
+minus final shift against the distance from the detector centre, for all detectors.</p>
+<div class="marimo-book-output"><img src="../../assets/img/8df6cb0976c7f49ba011cf8eeaa5e45008e587a88d5f3ebfac33d20ff1c416cb.webp" loading="lazy" decoding="async" width="1600" height="514" /></div>
+
+<h2 id="4-plane-quadratic-or-one-polynomial-for-the-focal-plane">4. Plane, quadratic, or one polynomial for the focal plane<a class="headerlink" href="#4-plane-quadratic-or-one-polynomial-for-the-focal-plane" title="Permanent link">&para;</a></h2>
+<p>More terms always lower the scatter about a fit, so we compare the models by cross-validation: we
+predict each star, or each detector, from a fit that does not include it.</p>
+<p><strong>Per detector.</strong> We fit each detector's final shifts with a polynomial in <span class="arithmatex">\((\hat x, \hat y)\)</span> of order
+1 (plane, 3 terms), 2 (quadratic, 6 terms) or 3 (10 terms), with 3σ clipping, and predict every star
+from the fit to the others (leave-one-out). The figure shows the NMAD of these predictions.</p>
+<div class="marimo-book-output"><img src="../../assets/img/7cc3e6e4632124dc6d2d0f1588f051355395a95c544c4e804f2eba07bfdc2583.webp" loading="lazy" decoding="async" width="1600" height="495" /></div>
+
+<p><strong>Where the plane fails.</strong> The residuals of each model against position show what a model misses. Points:
+the stars of SCA 1; lines: running medians over the stars of all 18 detectors. We fit the plane and the
+quadratic to each detector, with 3σ clipping; "focal plane" is the final order-4 model. Along the
+dispersion the residual is that of the red cut-off.</p>
+<div class="marimo-book-output"><img src="../../assets/img/d6595f724c49de9a58beda67b38be66ced86f21df145b6b0f271a602caac427c.webp" loading="lazy" decoding="async" width="1600" height="896" /></div>
+
+<p>Along the dispersion the plane leaves a bowl: the median residual is +3.0 and +3.1 px
+at the two ends of <span class="arithmatex">\(\hat y\)</span> and -2.5 px in the middle, the signature of curvature. Across, the
+curvature changes sign from one detector to the next, so the median over all detectors shows only a weak
+trend (0.4 px peak to peak), while each detector's plane is off by 1–3 px (figure above). The
+quadratic and the final model show no trend with position: every binned median is within 0.15 px of
+zero. In the 12 stars in the detector corners (<span class="arithmatex">\(|\hat x|, |\hat y| &gt; 0.8\)</span>), where the stage-1
+search clipped (§3), the median absolute residual across is 3.07 px for the plane, 0.16 px for
+the quadratic and 0.08 px for the final model (along: 5.27, 0.11 and 0.17 px).
+The residual scatters over all stars are 0.10 px (quadratic) and
+0.09 px (final) across.</p>
+<p>The plane's 1–3 px scatter of §2 is not measurement noise: a quadratic predicts each star to
+0.06–0.19 px across and 0.44–0.80
+px along. A cubic improves further across: median 0.08 against
+0.11 px, better on 16 of 18 detectors. So
+the curvature across goes beyond quadratic. Along, the cubic is better on only
+3 detectors (median 0.60 against
+0.56 px): the edge measurement, about 0.5 px per star, hides anything beyond
+quadratic.</p>
+<p><strong>Focal plane.</strong> One polynomial of total order <span class="arithmatex">\(n\)</span> in <span class="arithmatex">\((\xi, \eta)\)</span>, fitted to all detectors, is what the
+<code>xmap</code>/<code>ymap</code> format holds. A quadratic in <span class="arithmatex">\((\hat x, \hat y)\)</span> inside each detector stays a quadratic in
+<span class="arithmatex">\((\xi, \eta)\)</span>, because the detector mapping is linear, but 18 independent quadratics are not one polynomial.
+The test is to leave out one whole detector and predict it from the fit to the others:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">order <span class="arithmatex">\(n\)</span></th>
+<th style="text-align: right;">NMAD Δx [pix]</th>
+<th style="text-align: right;">NMAD Δy [pix]</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">26.996</td>
+<td style="text-align: right;">15.735</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: left;"><strong>chosen</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>The order is the lowest within 0.05 px of the best in both axes: 4. It predicts a missing detector about
+as well as that detector's own quadratic predicts its stars, so one focal-plane polynomial loses nothing
+against 18 per-detector fits.</p>
+<h2 id="5-validation">5. Validation<a class="headerlink" href="#5-validation" title="Permanent link">&para;</a></h2>
+<p>Three tests, shown in the figure from left to right:</p>
+<ol>
+<li><strong>Leave one detector out.</strong> The order-chosen polynomial, refitted without one detector, predicts its
+   stars' shifts.</li>
+<li><strong>Re-registration against the corrected model.</strong> We load the corrected model through
+   <code>roman_disperser</code> like the ground one and register it again on every detector with the original
+   SCA 1 settings of <code>register_traces</code> (±40 px around the model, no start planes). Every detector
+   should give planes near zero.</li>
+<li><strong>Repeat exposures.</strong> The fit did not use the four repeats of SCA 1. They come from different
+   times and pointings, so different stars fall on the detector. The figure shows the median sub-pixel
+   residual of each exposure against the corrected model.</li>
+</ol>
+<div class="marimo-book-output"><img src="../../assets/img/b7a26a97a441beb658d5147b5751b88305dffb24bf781abd8d7f6eeff1cd29d1.webp" loading="lazy" decoding="async" width="1600" height="491" /></div>
+
+<ol>
+<li>Left out of the fit, a detector's stars are predicted to an NMAD of
+   0.12 px across and 0.69 px along; the worst
+   per-detector median offset is 2.22 px, on SCA 7 and SCA 16 along
+   the dispersion. These sit at the corners of the focal plane, where leaving one out means extrapolating
+   the polynomial; every other detector is within 0.56 px.</li>
+<li>Against the corrected model, the plane constants <span class="arithmatex">\(a\)</span> of <code>register_traces</code> are all within
+   0.10 px (across) and 0.35 px (along) of zero. This test
+   inherits the pixel locking of <code>register_traces</code> (§3), so it checks the placement to about 0.3 px
+   across, not better.</li>
+<li>The repeats' median residuals are within 0.34 px across and
+   1.21 px along (197 stars). The largest difference
+   between two exposures is 5 times its error across and
+   10 times along: the trace position changes from one exposure to the next by more than the measurement error, a limit for any static model.</li>
+</ol>
+<h2 id="6-stability-across-exposures">6. Stability across exposures<a class="headerlink" href="#6-stability-across-exposures" title="Permanent link">&para;</a></h2>
+<p>We fitted the model on one exposure. Tested on all 90 prism exposures of SCA 1 and on the four corner
+detectors of 17 of them, it holds across the dispersion; along it, the whole focal plane's traces move
+together by up to about 3 px from exposure to exposure. Fit one along-dispersion offset per exposure.
+Details: <a href="../prism_stability_1042/">prism trace stability across exposures</a>.</p>
+<h2 id="7-the-wavelength-direction">7. The wavelength direction<a class="headerlink" href="#7-the-wavelength-direction" title="Permanent link">&para;</a></h2>
+<p>A shift of <code>xmap</code>/<code>ymap</code> moves a trace as a whole. An error of the model's dispersion (<code>ids</code>) or curvature
+(<code>crv</code>) would instead change with wavelength along the trace. Two tests, on the residuals against the
+corrected model:</p>
+<ul>
+<li><strong>Across.</strong> We measure the cross-dispersion offset in six wavelength segments of each trace
+  (0.8–1.75 µm), relative to the offset of the whole trace. A tilt of the trace relative to the model makes it run
+  linearly with the detector row; a curvature error would bend it.</li>
+<li><strong>Along.</strong> The distance between the blue and red sensitivity cut-offs, observed minus model, measures the
+  error of the trace length.</li>
+</ul>
+<p>Left: the median segment offset of each detector against wavelength. Middle: the median tilt of each
+detector, fitted per star (<code>roman_hack.prism.trace_tilt</code>). Right: the trace-length error.</p>
+<div class="marimo-book-output"><img src="../../assets/img/6905d7128bc7aa7bbef5e4f3e118a096566aea4a8f0aed385165ae3c9081a4d4.webp" loading="lazy" decoding="async" width="1600" height="426" /></div>
+
+<p><strong>Across: a tilt, no curvature error.</strong> On every detector the segment offsets run monotonically from blue
+to red, approximately linearly with the detector row: the trace is tilted relative to the model, by
+-0.22° to +0.04° depending on the detector (per-star NMAD
+0.08°, so a per-detector error of about 0.01°). The five SCA 1 exposures agree
+(-0.053° to -0.036°): the tilt is stable. At a trace end it moves the trace by at most
+0.30 px (per-detector median), a fraction of the trace width. The tilt does not
+follow a smooth pattern over the focal plane (§2 map): neighbouring
+detectors differ by 0.1°. That is the signature of small rotations of the detectors (1–4 mrad) relative to
+the model's layout. The v0.8 format has one global <code>pos_angle_detector</code>, which <code>roman_disperser</code> uses only
+to draw the detector outlines; the field-dependent <code>crv</code> terms could absorb the tilt only approximately.
+A per-detector rotation term would be the natural place.</p>
+<p><strong>Along: traces about 0.21 % longer.</strong> The blue-to-red distance exceeds
+the model by -0.20 to +0.67 % per detector (about 191 px long, so up to
+1.3 px); the SCA 1 exposures give +0.29 to +0.47 %. This is
+the same quantity as the +0.3 % on the <a href="../prism_trace_correction/">SCA 1 page</a>. It cannot be separated
+from an error of the pre-flight sensitivity curves. At the blue cut-off (0.762 µm) the corrected model
+disperses about 0.45 px/nm on SCA 1 (0.40 px/nm at 0.8 µm, the 25 Å per row of the
+<a href="../prism_spectra_1042/">prism spectra page</a>; the <a href="../prism_trace_correction/">SCA 1 page</a>, §1,
+explains why the blue end disperses most). A blue cut-off 1 to 3 nm off would therefore move the edge
+by the measured amounts, and ground tests found the prism's edges shifting by up to several nm off-axis
+(<a href="https://doi.org/10.1117/1.JATIS.10.1.014003">Bray et al. 2024</a>, as summarised by <a href="https://roman-docs.ipac.caltech.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/prism">STScI 2026m</a>).
+So we do not fold it into <code>ids</code>.</p>
+<h2 id="8-where-the-shift-could-come-from">8. Where the shift could come from<a class="headerlink" href="#8-where-the-shift-could-come-from" title="Permanent link">&para;</a></h2>
+<p>We measure the shifts between the trace on the image and the direct position from the Level 2 GWCS
+projected through the trace model. The model places each trace relative to that direct position, so
+an error in the position, or in how the model maps it to the focal plane, moves the trace by nearly
+the same amount. The GWCS and the trace model use different focal-plane geometries. The GWCS converts
+detector pixels, through a 2-D distortion polynomial per detector from a CRDS reference file, to
+angles in the telescope's V2/V3 frame, and then to the sky using the exposure's recorded attitude
+(<a href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/coordinate-systems">STScI 2026h</a>; <a href="https://roman-pipeline.readthedocs.io/en/latest/roman/assign_wcs/main.html">STScI 2026k</a>; the
+<a href="../prism_stability_1042/">stability page</a>, §3, discusses how the attitude enters). The trace model maps detector pixels to the focal
+plane linearly, with a fixed 0.11 arcsec/px and the detector centres of its configuration. The flight
+GWCS of these exposures has pixel scales below 0.11 arcsec/px that vary with the detector (figure
+below). In an exploratory comparison (not reproduced on this page) of the GWCS <code>v2v3</code> frame with the
+model's <code>xy_centers</code>, detector centres also differed by up to 40 arcsec. A pixel-scale error of 5 % is
+about 100 px at the edge of a detector, the size of the slopes we measure. So a large part of the
+correction is probably the trace model's simplified focal-plane geometry, not its dispersion. The
+correction calibrates the pair "Level 2 GWCS + trace model": use it with direct positions computed the
+same way.</p>
+<p>The figure shows the GWCS pixel scale of each detector at its centre.</p>
+<div class="marimo-book-output"><img src="../../assets/img/6bc55f779850fa72cbf9f6eeab62e77820b05084e68b90950d0ba7f98fccf7bc.webp" loading="lazy" decoding="async" width="1600" height="557" /></div>
+
+<h2 id="9-using-it">9. Using it<a class="headerlink" href="#9-using-it" title="Permanent link">&para;</a></h2>
+<p><strong>Downloads:</strong> <a href="../../data/roman_disperser/Roman_prism_OpticalModel_v0.8_fpacorr.yaml"><code>Roman_prism_OpticalModel_v0.8_fpacorr.yaml</code></a>
+(the corrected model) and
+<a href="../../data/roman_disperser/prism_trace_correction_fpa.yaml"><code>prism_trace_correction_fpa.yaml</code></a>
+(the correction record).</p>
+<p><code>Roman_prism_OpticalModel_v0.8_fpacorr.yaml</code> is the ground model with <span class="arithmatex">\(\delta X\)</span> and <span class="arithmatex">\(\delta Y\)</span> added to
+the first 5 × 5 corner of <code>xmap_ij_coeff</code> and <code>ymap_ij_coeff</code>
+(order "1" only; <code>ids</code>, <code>crv</code> and the sensitivity unchanged). Load it in <code>roman_disperser</code> in place of the
+ground model. <code>prism_trace_correction_fpa.yaml</code> records the coefficient changes, the base model's SHA-256
+(it refuses to apply to a different base), the detectors it was fitted on and per-detector diagnostics.
+With <code>roman_hack</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">roman_hack</span><span class="w"> </span><span class="kn">import</span> <span class="n">prism_correction</span> <span class="k">as</span> <span class="n">pc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">corr</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">FocalPlaneCorrection</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"products/roman_disperser/prism_trace_correction_fpa.yaml"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">corr</span><span class="o">.</span><span class="n">write_model</span><span class="p">(</span><span class="n">base_model_path</span><span class="p">,</span> <span class="s2">"Roman_prism_OpticalModel_v0.8_fpacorr.yaml"</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="caveats">Caveats<a class="headerlink" href="#caveats" title="Permanent link">&para;</a></h2>
+<ul>
+<li>One full exposure: we fit the polynomial on 18 detectors of a single pointing.
+  §6 tests stability over time on SCA 1 (90 exposures) and four corner detectors: along the
+  dispersion the trace shifts by 1 to 3 px between exposures, so fit one along-dispersion offset per
+  exposure.</li>
+<li>Order 4 in <span class="arithmatex">\((\xi, \eta)\)</span> has 15
+  coefficients per axis. It describes this focal plane inside the detectors; do not evaluate it
+  outside them.</li>
+<li>As on SCA 1, the along-dispersion anchor is the red cut-off of the pre-flight sensitivity curve, and
+  direct positions come from the Level 2 GWCS (§8).</li>
+<li>Not corrected: the per-detector trace tilt (up to about 0.2°) and the 0.2 % trace-length excess (§7).
+  Both stay below a pixel at the trace ends.</li>
+<li>We calibrated the ridge-to-trace distance (52 px) on SCA 1. It only sets the start; the registration
+  that follows does not use it.</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Bray, E., et al. 2024, JATIS 10, 014003, spectral characterization of the Grism and Prism slitless spectrometers for the Roman Space Telescope (<a href="https://doi.org/10.1117/1.JATIS.10.1.014003">doi.org</a>)<ul>
+<li>Fischler, M. A. &amp; Bolles, R. C. 1981, Commun. ACM 24, 381, random sample consensus (RANSAC) (<a href="https://doi.org/10.1145/358669.358692">doi.org</a>)</li>
+<li>STScI 2026g, <em>Description of the WFI</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/description-of-the-wfi">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026h, <em>Coordinate Systems</em>, Roman documentation (RDox), Data Handbook (<a href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/coordinate-systems">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026k, romancal documentation, <em>Assign WCS</em> step (<a href="https://roman-pipeline.readthedocs.io/en/latest/roman/assign_wcs/main.html">roman-pipeline.readthedocs.io</a>)</li>
+<li>STScI 2026m, <em>Prism</em>, Roman documentation (RDox), on-axis laboratory values from Bray et al. 2024 (<a href="https://roman-docs.ipac.caltech.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/prism">roman-docs.ipac.caltech.edu</a>)</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../prism_trace_correction/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Prism trace correction, SCA 1 (roman_disperser)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Prism trace correction, SCA 1 (roman_disperser)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../prism_stability_1042/" class="md-footer__link md-footer__link--next" aria-label="Next: Prism trace stability across exposures">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Prism trace stability across exposures
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Made with <a href="https://marimobook.org" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true" style="vertical-align:-0.18em;margin-right:0.35em"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M30 35 L49 52 L49 67 Q39.5 67 30 59 Z" fill="currentColor"></path><path d="M70 35 L51 52 L51 67 Q60.5 67 70 59 Z" fill="currentColor"></path></svg>Marimo-Book</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "toc.follow", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/mathjax.js?v=0.1.48"></script>
+      
+        <script src="../../javascripts/marimo_book.js?v=0.1.48" defer></script>
+      
+    
+  </body>
+</html>

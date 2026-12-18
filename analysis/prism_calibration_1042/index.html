@@ -1,0 +1,2748 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Exploration of the Roman WFI public commissioning data, MPIA hack day, 14-16 December 2026.">
+      
+      
+      
+      
+        <link rel="prev" href="../prism_repeats_1042/">
+      
+      
+        <link rel="next" href="../prism_ripple_1042/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Empirical prism calibration - Roman hack day 2026 (MPIA)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=0.1.48">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#empirical-prism-calibration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-header__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Roman hack day 2026 (MPIA)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Empirical prism calibration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Roman hack day 2026 (MPIA)" class="md-nav__button md-logo" aria-label="Roman hack day 2026 (MPIA)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Roman hack day 2026 (MPIA)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roman hack day 2026 (MPIA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results recap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration products and how to use them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roman_wfi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Roman WFI (overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman-comm-cat v0.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/roman_comm_cat_cosmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSMOS: first look
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/mast_l2_prism_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism exposure (program 1042)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_trace_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, SCA 1 (roman_disperser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_trace_correction_fpa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace correction, all detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_stability_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism trace stability across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra of EDF-N stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_spectra_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prism spectra explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_repeats_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeat prism spectra across exposures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical prism calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-we-calibrate-and-with-which-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What we calibrate, and with which data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-can-bend-a-spectrum-and-how-each-effect-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What can bend a spectrum, and how each effect looks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aperture-how-much-light-the-box-misses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aperture: how much light the box misses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-flux-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Flux scale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Flux scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-grey-factor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The grey factor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-per-exposure-flux-term" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The per-exposure flux term
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-what-the-per-exposure-flux-term-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 What the per-exposure flux term is not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sensitivity-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sensitivity shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Sensitivity shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-how-k-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 How \(K\) is measured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-shape-changes-between-observing-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The shape changes between observing blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-empirical-sensitivity-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The empirical sensitivity curve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-is-the-empirical-curve-worth-using" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Is the empirical curve worth using?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-the-sensitivity-files-for-the-disperser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 The sensitivity files for the disperser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-what-changes-between-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 What changes between blocks?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-calibrated-and-what-is-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What is calibrated, and what is open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-how-to-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. How to reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_ripple_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-dependent prism sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prism_ripple_stars_1042/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drifting ripple, star by star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_f158_vs_h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F158 against UltraVISTA H (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos_is_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How clean is is_star (COSMOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/roman_hack/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roman_hack
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    roman_hack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalogues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/disperser_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    disperser_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/photometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    photometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/prism_correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prism_correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/repeats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    repeats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/ripple_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ripple_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/spectra_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spectra_plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/roman_hack/synphot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    synphot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-we-calibrate-and-with-which-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What we calibrate, and with which data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-can-bend-a-spectrum-and-how-each-effect-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What can bend a spectrum, and how each effect looks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aperture-how-much-light-the-box-misses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aperture: how much light the box misses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-flux-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Flux scale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Flux scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-grey-factor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The grey factor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-per-exposure-flux-term" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The per-exposure flux term
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-what-the-per-exposure-flux-term-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 What the per-exposure flux term is not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sensitivity-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sensitivity shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Sensitivity shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-how-k-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 How \(K\) is measured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-shape-changes-between-observing-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The shape changes between observing blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-empirical-sensitivity-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The empirical sensitivity curve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-is-the-empirical-curve-worth-using" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Is the empirical curve worth using?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-the-sensitivity-files-for-the-disperser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 The sensitivity files for the disperser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-what-changes-between-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 What changes between blocks?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-calibrated-and-what-is-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What is calibrated, and what is open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-how-to-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. How to reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Roman hack day 2026 (MPIA)
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../prism_trace_correction/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Analysis
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="empirical-prism-calibration">Empirical prism calibration<a class="headerlink" href="#empirical-prism-calibration" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">BLUF / TL;DR</p>
+<p>We tried to correct the pre-flight flux calibration of the prism spectra with three factors measured on
+the sky: an aperture correction (light outside the extraction box), a grey factor (overall flux scale) and
+a shape correction of the sensitivity curve. The first two work; the third works only partly, because the
+shape error changes between groups of exposures taken on different days.</p>
+<ul>
+<li><strong>Aperture (settled).</strong> The ±3-pixel extraction box misses about 7 % of a star's light, almost the same at
+  all wavelengths and in all exposures.</li>
+<li><strong>Flux scale (settled, one open term).</strong> After the aperture correction the spectra are
+  15 % brighter than the catalogue's F146 photometry. One grey factor
+  <span class="arithmatex">\(G = 1.152\)</span> fixes this (held-out stars: -0.001 mag). In addition, each
+  exposure has its own flux scale, common to all its stars, which scatters by 0.8 %
+  between exposures; it is not an aperture effect and its cause is not known.</li>
+<li><strong>Shape (improved, about 1 % left).</strong> With the pre-flight calibration, the spectra differ from their templates by
+  about 2 % in a pattern that is the same for all stars: an error in the shape of the sensitivity curve. But
+  the depth of the pattern changes between observing blocks (the 9 groups of consecutive exposures, days
+  apart). Tested block by block on stars not used to measure the corrections, one average curve <span class="arithmatex">\(K\)</span> for all
+  blocks reduces the residual from 2.5 to 1.0 %
+  (median over the blocks), and the block-to-block changes leave about 1 %.</li>
+<li><strong>Deliverable.</strong> An empirical sensitivity curve per detector, <span class="arithmatex">\(S_\mathrm{emp} = G\,K\,S\)</span>, in the format of the
+  disperser's sensitivity files, with an uncertainty column
+  (<code>products/roman_disperser/sensitivities-prism-empirical-1042/</code>).</li>
+</ul>
+<p>Next step: find what changes between blocks.</p>
+</div>
+<h2 id="1-what-we-calibrate-and-with-which-data">1. What we calibrate, and with which data<a class="headerlink" href="#1-what-we-calibrate-and-with-which-data" title="Permanent link">&para;</a></h2>
+<p><strong>The calibration.</strong> The extraction of the <a href="../prism_spectra_1042/">prism spectra page</a> sums each detector
+row over a box of ±3 pixels across the trace and converts counts to flux with the pre-flight sensitivity
+curve and the detector gain, giving <span class="arithmatex">\(f_\lambda\)</span>. The gain <span class="arithmatex">\(g\)</span> converts the detector's data numbers (DN)
+into electrons; we use the median gain of each detector from the gain reference file of the Calibration
+Reference Data System (CRDS, <a href="https://roman-crds.stsci.edu/">STScI 2026c</a>), not its per-pixel map. The sensitivity <span class="arithmatex">\(S(\lambda)\)</span>
+is the count rate per ångström of spectrum that a source of unit <span class="arithmatex">\(f_\lambda\)</span> produces. A detector row
+covers <span class="arithmatex">\(|\mathrm{d}\lambda/\mathrm{d}y|\)</span> Å, so it collects <span class="arithmatex">\(S\,f_\lambda\,|\mathrm{d}\lambda/\mathrm{d}y|\)</span>
+electrons per second, and the extraction inverts this:
+<span class="arithmatex">\(f_\lambda = g\,C / (S\,|\mathrm{d}\lambda/\mathrm{d}y|)\)</span>, with <span class="arithmatex">\(C\)</span> the box sum in DN s⁻¹. Our code
+expresses <span class="arithmatex">\(S\)</span> in (e⁻ s⁻¹ Å⁻¹) / (erg s⁻¹ cm⁻² Å⁻¹) = e⁻ cm² erg⁻¹ (<code>roman_hack.prism.load_sensitivity</code>). The pre-flight
+curves, one per detector, come "from the SSC prism configuration delivery" (SCA 1 calibrated on
+2024-12-05, SCAs 2 to 18 on 2025-05-05; <a href="https://github.com/roman-grs-pit/roman_disperser_data/releases/tag/sensitivities-prism-v1">Roman GRS PIT 2026a</a>), before the launch. The empirical
+calibration divides <span class="arithmatex">\(f_\lambda\)</span> by three factors:</p>
+<div class="arithmatex">\[f_\lambda^\mathrm{cal} = \frac{f_\lambda}{A_d(\lambda)\,K(\lambda)\,G},\]</div>
+<ul>
+<li><span class="arithmatex">\(A_d(\lambda)\)</span>, the <strong>aperture fraction</strong>: the fraction of the star's light that falls inside the box, for
+  detector <span class="arithmatex">\(d\)</span> (about 0.93; Section 3);</li>
+<li><span class="arithmatex">\(G\)</span>, the <strong>grey factor</strong> ("grey": the same at all wavelengths): one number for all wavelengths,
+  detectors and exposures, the overall flux scale against the catalogue photometry (Section 4);</li>
+<li><span class="arithmatex">\(K(\lambda)\)</span>, the <strong>shape correction</strong>: the error of the shape of the pre-flight sensitivity curve, with
+  mean 1 over 1.0 to 1.6 µm so that it does not change the flux scale (Section 5).</li>
+</ul>
+<p>The usual practice measures a sensitivity curve on spectrophotometric standard stars, whose absolute
+spectra are known: the observed count rate divided by the known flux is <span class="arithmatex">\(S(\lambda)\)</span>
+(<a href="https://doi.org/10.1086/677655">Bohlin, Gordon &amp; Tremblay 2014</a>). Here the known spectra are instead stellar templates fitted to many field stars,
+which fix the shape, and the <a href="../../datasets/roman_comm_cat/">catalogue</a> photometry, which fixes the overall
+scale.</p>
+<p>The result is in <code>products/roman_disperser/prism_calibration_1042.yaml</code>;
+<code>roman_hack.calibration.EmpiricalCalibration</code> applies it.</p>
+<p><strong>Exposures and observing blocks.</strong> Program 1042 observed the EDF-N field (Euclid Deep Field North) in
+90 prism exposures over 38 days. They were taken in 9 groups of consecutive exposures, which we call <strong>observing blocks</strong>: the
+exposures whose names share the first 11 characters (program 01042, execution plan, pass; e.g. all
+<code>r0104201001…</code> exposures form block 01001). Within a block the exposures follow each other within hours, at
+one pointing and roll; between blocks there are days. Figure 1 shows them.</p>
+<div class="marimo-book-output"><img src="../../assets/img/bc9e4002fcc1f30b249c01c925dc7541b31474e3f668ee8975086210898b6377.webp" loading="lazy" decoding="async" width="1600" height="425" /></div>
+
+<p><em>Figure 1. The 90 prism exposures of program 1042 (one tick each), grouped into the 9 observing blocks. A
+block's exposures are taken within hours of each other; blocks are days apart. The roll of the telescope is
+the same within a block.</em></p>
+<p><strong>The spectra used.</strong></p>
+<ul>
+<li>The <em>repeat spectra</em> (<a href="../prism_repeats_1042/">repeat spectra page</a>): detectors 1, 7, 9, 16 and 18 in many of
+  the exposures, with the trace offset of each exposure applied; most stars are seen several times. The stars
+  are split at random (by a hash of their identifier) into two halves: the <strong>training stars</strong>, used to measure
+  <span class="arithmatex">\(K\)</span> and <span class="arithmatex">\(G\)</span>, and the <strong>held-out stars</strong>, used only to test them. A correction tested on the stars it was
+  measured on partly fits their noise and their individual template errors, and so looks better than it
+  is; testing it on other stars guards against this. This is a hold-out test, the simplest form of
+  cross-validation (<a href="https://doi.org/10.1007/978-0-387-84858-7">Hastie, Tibshirani &amp; Friedman 2009, Section 7.2</a>). It does not guard against errors shared by all
+  stars (such as an error of the template library) or by all stars of an exposure, which both halves
+  contain.</li>
+<li>The <em>reference exposure</em> <code>r0104201001001001001</code> (the first exposure of block 01001), all 18 detectors:
+  used for the aperture measurement (Section 3) and to test the calibration on the 13 detectors that are not
+  in the repeat spectra.</li>
+</ul>
+<p><strong>How a calibration is judged.</strong> For the shape: the ratio of an extracted spectrum to a fitted stellar
+template (IRTF library of observed stellar spectra, <a href="https://doi.org/10.1088/0067-0049/185/2/289">Rayner, Cushing &amp; Vacca 2009</a>), divided by its mean over 1.0
+to 1.6 µm so that only the shape is left; a perfect calibration gives 1 at all wavelengths. For the flux
+scale: the F146 magnitude computed from the spectrum against the catalogue's F146 magnitude (Section 4.1).</p>
+<h2 id="2-what-can-bend-a-spectrum-and-how-each-effect-looks">2. What can bend a spectrum, and how each effect looks<a class="headerlink" href="#2-what-can-bend-a-spectrum-and-how-each-effect-looks" title="Permanent link">&para;</a></h2>
+<p>Before measuring anything, what would each kind of miscalibration do to the ratio of a spectrum to its
+template? The table lists the candidates; Figure 2 shows the predicted signature of four of them next to the
+ratio measured with the pre-flight calibration.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Predicted signature in the shape ratio</th>
+<th>Same for all stars?</th>
+<th>Same for all exposures?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grey throughput or gain error</td>
+<td>none (removed by the normalisation); shows up only in the flux scale</td>
+<td>yes</td>
+<td>possibly not</td>
+</tr>
+<tr>
+<td>Aperture loss (the PSF grows with λ)</td>
+<td>smooth tilt</td>
+<td>yes, per detector</td>
+<td>if the PSF changes</td>
+</tr>
+<tr>
+<td>Wavelength shift (wrong trace offset)</td>
+<td>depends on the slope of the sensitivity <em>and of the star's spectrum</em></td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Template mismatch</td>
+<td>features of the stellar type</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Sensitivity-curve error</td>
+<td>any shape, but the same for every star</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Why each row looks as it does:</p>
+<ul>
+<li><strong>Aperture loss.</strong> The diffraction part of the PSF scales as <span class="arithmatex">\(\lambda/D\)</span>, with <span class="arithmatex">\(D\)</span> the telescope
+  aperture (<a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999, Section 8.5.2</a>): for <span class="arithmatex">\(D = 2.4\)</span> m (<a href="https://arxiv.org/abs/1503.03757">Spergel et al. 2015</a>),
+  <span class="arithmatex">\(\lambda/D \approx 0.09\)</span>″ at 1 µm, less than one 0.11″ pixel (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">STScI 2026e</a>). Because
+  the pixels undersample the PSF, the observed width grows more slowly than <span class="arithmatex">\(\lambda\)</span>, but it still grows:
+  a box of fixed width holds less of the light at long wavelengths than at short ones, and the ratio tilts
+  down to the red.</li>
+<li><strong>Wavelength shift.</strong> If the wavelength assigned to a row is off by <span class="arithmatex">\(\delta\lambda\)</span>, the row's counts are
+  calibrated and compared with the template at the wrong wavelength. To first order the ratio becomes
+  <span class="arithmatex">\(1 - \delta\lambda\,\mathrm{d}\ln(S\,|\mathrm{d}\lambda/\mathrm{d}y|\,f_\lambda)/\mathrm{d}\lambda\)</span>:
+  it follows the logarithmic slope of the count spectrum (sensitivity × dispersion × stellar spectrum),
+  so the signature depends on the star.</li>
+<li><strong>Template mismatch.</strong> No template matches a star exactly, and two kinds of error behave differently.
+  Mismatch between a star and its best template (spectral type, gravity, metallicity) differs from star
+  to star, so it partly cancels in a median over many stars of different types. Errors in the library's
+  own calibration are common to all stars fitted with it: they do not cancel, end up in <span class="arithmatex">\(K\)</span> and look like
+  a sensitivity error. The test is to compare libraries built in different ways: the residual is the
+  same with three of them (below), and an error common to all three would remain (Section 6).</li>
+</ul>
+<div class="marimo-book-output"><img src="../../assets/img/542d779cea437065fa3bbb5ce0e5cd1ec219e8f83f5a8343bb4590af77c6ed7f.webp" loading="lazy" decoding="async" width="1600" height="970" /></div>
+
+<p><em>Figure 2. Expected signatures of four kinds of miscalibration, compared with the data. Each panel shows the
+ratio of a spectrum to its template, divided by its mean over 1.0 to 1.6 µm. Grey (the same in every panel):
+what we measure, the median ratio for the held-out stars with the pre-flight calibration (rms
+2.0 % about 1). Coloured: what each miscalibration alone would produce.
+Grey throughput: nothing; a wrong overall scale disappears in the normalisation. Aperture loss: the measured
+aperture fraction of Section 3, a slight tilt. Wavelength shift: simulated by dispersing a spectrum with the
+pre-flight sensitivity and calibrating it with wavelengths shifted by 2 pixels (<code>roman_hack.calibration.signatures</code>,
+detector 1); the signature depends on the star (black: a spectrum with no features; colours: three IRTF
+stars), and has the opposite sign for a shift the other way. Template mismatch: the ratio of two template
+libraries' fits to the same M dwarfs (<a href="https://doi.org/10.1086/316197">Pickles 1998</a>; IRTF, <a href="https://doi.org/10.1088/0067-0049/185/2/289">Rayner, Cushing &amp; Vacca 2009</a>), as a measure of
+how much the choice of template can bend the ratio.</em></p>
+<p>None of the four reproduces the measured pattern: a dip at 0.9 to 1.05 µm, a plateau at 1.2 to 1.3 µm and a
+drop beyond 1.6 µm. Fitting the measured ratio with the aperture tilt plus free amounts of a shift and of the
+template difference leaves 1.9 % rms, hardly less than the
+2.1 % left after the aperture alone. We correct the trace offsets exposure by
+exposure (the <a href="../prism_repeats_1042/">repeat spectra</a> show that the shape no longer depends on them), and the
+pattern is the same for all spectral types and three template libraries (Pickles, IRTF and the BT-Settl
+models of <a href="https://doi.org/10.1098/rsta.2011.0269">Allard, Homeier &amp; Freytag 2012</a>; <a href="../prism_spectra_1042/">prism spectra, Section 4</a>). That leaves the last
+line of the table: an error in the shape of the pre-flight sensitivity curve, which Section 5 measures.</p>
+<h2 id="3-aperture-how-much-light-the-box-misses">3. Aperture: how much light the box misses<a class="headerlink" href="#3-aperture-how-much-light-the-box-misses" title="Permanent link">&para;</a></h2>
+<p>A narrow extraction box keeps the noise of the sky and the light of neighbours low, but it misses the
+wings of the PSF. The standard remedy in stellar photometry is the curve of growth
+(<a href="https://doi.org/10.1086/132719">Stetson 1990</a>): on bright, isolated stars, measure the flux in boxes of increasing size until it
+levels off; the fraction that the small box holds is the aperture correction, applied to all stars.</p>
+<p><code>scripts/build_prism_aperture.py</code> extracts every isolated star brighter than m146 = 19.5 with boxes of
+half-width 1 to 10 pixels, with the background measured 12 to 18 pixels from the trace so that it does not
+overlap the widest box. It covers the 18 detectors of the reference exposure (487 stars) and
+detector 1 of all 90 exposures. Light beyond 10 pixels is not measured; it is a grey loss, absorbed by the
+grey factor of Section 4. Figure 3 sketches the measurement; Figure 4 shows the result.</p>
+<div class="marimo-book-output"><img src="../../assets/img/0ec6ca82b5453397fd342181b653d24f1b00fa39cca4a5d50254716960fd9787.webp" loading="lazy" decoding="async" width="1600" height="752" /></div>
+
+<p><em>Figure 3. Schematic of the curve-of-growth measurement (a synthetic star whose profile has the measured
+curve of growth at 1.2 µm, not data). Left: a prism trace
+runs along the detector rows, so each row is a wavelength. Boxes of half-width <span class="arithmatex">\(w\)</span> = 1 to 10 pixels are
+centred on the trace model (three shown); the background is the median of the green bands, 12 to 18
+pixels away, outside every box. Rows are grouped in windows of 0.06 µm (dashed). Right: the signal of one
+window across the trace. The enclosed fraction for half-width <span class="arithmatex">\(w\)</span> is the box sum over <span class="arithmatex">\(\pm w\)</span> divided by
+the sum over <span class="arithmatex">\(\pm 10\)</span> pixels.</em></p>
+<p>How to read Figure 4. Left panel: the horizontal axis is the half-width <span class="arithmatex">\(w\)</span>, the vertical axis the enclosed
+fraction, one curve per wavelength window (median over stars); all curves reach 1 at <span class="arithmatex">\(w = 10\)</span> by
+construction, and the dashed line marks the ±3-pixel box of the extraction. Right panel: the value of
+the left panel at <span class="arithmatex">\(w = 3\)</span>, now as a function of wavelength, for each detector; this is <span class="arithmatex">\(A_d(\lambda)\)</span>, the
+aperture correction.</p>
+<div class="marimo-book-output"><img src="../../assets/img/72d0b3503f85c9874ee487b427b76bc0a8108e7e462d3402712f0fcada3f0fdc.webp" loading="lazy" decoding="async" width="1600" height="631" /></div>
+
+<p><em>Figure 4. Left: median fraction of the light within ±10 pixels that a box of a given half-width holds, at four
+wavelengths. The ±3-pixel box holds 93.5 to 92.5 %; ±8 pixels hold
+99.3 %. Right: the aperture fraction <span class="arithmatex">\(A_d(\lambda)\)</span> for each detector; its median over 1.0
+to 1.6 µm ranges from 0.913 to 0.933 between detectors.</em></p>
+<p>The box misses about 7 % of the light, almost independently of wavelength: the PSF widens towards the red,
+but the box loses only 1.0 % more at 1.72 µm than at 0.9 µm. The
+aperture correction therefore matters for the flux scale and hardly for the shape. Between the exposures of
+detector 1 the aperture fraction varies by only 0.23 % (Section 4.3), so one curve
+per detector is enough.</p>
+<h2 id="4-flux-scale">4. Flux scale<a class="headerlink" href="#4-flux-scale" title="Permanent link">&para;</a></h2>
+<h3 id="41-the-grey-factor">4.1 The grey factor<a class="headerlink" href="#41-the-grey-factor" title="Permanent link">&para;</a></h3>
+<p>We test the flux scale against the catalogue: the F146 magnitude computed from the (template-fitted)
+spectrum, by integrating it over the F146 filter bandpass (synthetic photometry), against the catalogue's
+F146 magnitude, measured on the images. We integrate the template fitted to the spectrum,
+because F146 extends to 2.0 µm and the prism only to about 1.8 µm (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">STScI 2026e</a>); the
+bandpass is the pre-flight F146 effective area (version 8, 2024-03-01) of
+<a href="https://github.com/RomanSpaceTelescope/roman-technical-information">roman-technical-information</a>. A
+wavelength-independent error (in the absolute sensitivity, the gain or the photometric zero point) moves
+every spectrum up or down by the same factor; that factor is what <span class="arithmatex">\(G\)</span> measures. Figure 5 follows the
+median flux ratio, spectrum over catalogue, through the corrections; a ratio of 1 means the spectra agree
+with the photometry.</p>
+<div class="marimo-book-output"><img src="../../assets/img/55294e8f2162bbfae04137f59fe510f40c600d93cec62f13d91ca08105c7f73b.webp" loading="lazy" decoding="async" width="1600" height="625" /></div>
+
+<p><em>Figure 5. The flux scale, step by step, for the held-out stars: median ratio of the flux of the spectra to
+the catalogue flux in the F146 band, after each correction is applied in turn.</em></p>
+<p>With the pre-flight calibration the spectra are already 6 %
+brighter than the catalogue. Dividing by the aperture fraction adds back the ~7 % of the light that the box
+misses, so the spectra become brighter still. The shape correction changes the F146 flux by about 1 %
+(it has mean 1 over 1.0 to 1.6 µm, but F146 extends to 2 µm). The grey factor <span class="arithmatex">\(G = 1.152\)</span> is the
+one number that brings the result to 1; it is measured on the training stars, so the held-out stars test it.</p>
+<p><span class="arithmatex">\(G\)</span> means that the prism delivers about 15 % more counts than the pre-flight
+sensitivity and the CRDS gain predict, for the light within ±10 pixels (the light beyond would make <span class="arithmatex">\(G\)</span> larger
+still). The absolute sensitivity, the gain and the zero points of the catalogue photometry all enter <span class="arithmatex">\(G\)</span> and
+cannot be told apart here. Figure 6 checks that one number is enough: after all corrections the agreement
+does not depend on magnitude, and the 13 detectors not used to measure <span class="arithmatex">\(G\)</span> sit at
++0.005 mag.</p>
+<div class="marimo-book-output"><img src="../../assets/img/4a49f586fe99146fc8af18110eff393c58e4428490323c573fb568ead54e8662.webp" loading="lazy" decoding="async" width="1600" height="596" /></div>
+
+<p><em>Figure 6. Spectrum minus catalogue F146 magnitude for all test spectra (held-out stars and the 13 other
+detectors), against magnitude (left, median per 0.5-mag bin) and per detector (right, median). Grey: pre-flight
+calibration; orange: all corrections. Negative: the spectrum is brighter than the photometry. After the
+corrections the scatter per spectrum is 0.036 mag (NMAD); the detector-to-detector scatter
+(right) is not corrected.</em></p>
+<h3 id="42-the-per-exposure-flux-term">4.2 The per-exposure flux term<a class="headerlink" href="#42-the-per-exposure-flux-term" title="Permanent link">&para;</a></h3>
+<p>The grey factor <span class="arithmatex">\(G \approx 1.152\)</span> is one number for all exposures. But a star does not come out with
+the same flux in every exposure. To measure this we use the stars seen in several exposures (the repeat
+spectra). For star <span class="arithmatex">\(i\)</span> observed in exposure <span class="arithmatex">\(k\)</span> on detector <span class="arithmatex">\(d\)</span>, let <span class="arithmatex">\(F_{ikd}\)</span> be its band flux, the mean
+calibrated <span class="arithmatex">\(f_\lambda\)</span> over 1.0 to 1.6 µm. In one exposure a star falls on one detector only, so <span class="arithmatex">\(d\)</span> is set by
+<span class="arithmatex">\(i\)</span> and <span class="arithmatex">\(k\)</span>; it is written out because the exposure term below depends on it. The
+<a href="../prism_repeats_1042/">repeat spectra</a> page fits all of them together as</p>
+<div class="arithmatex">\[\ln F_{ikd} = a_i + b_{kd},\]</div>
+<p>with one number per star, <span class="arithmatex">\(a_i\)</span> (its mean log flux), and one number per exposure and detector, <span class="arithmatex">\(b_{kd}\)</span>,
+shared by all the stars of that exposure on that detector. We call <span class="arithmatex">\(b_{kd}\)</span> the <strong>exposure flux term</strong>: all
+stars of exposure <span class="arithmatex">\(k\)</span> on detector <span class="arithmatex">\(d\)</span> come out brighter (positive) or fainter (negative) than their average by
+the fraction <span class="arithmatex">\(\exp(b_{kd}) - 1 \approx b_{kd}\)</span>. Only differences between exposures can be measured, so the
+median of <span class="arithmatex">\(b_{kd}\)</span> over the exposures of a detector is set to 0. Below we use detector 1 and write <span class="arithmatex">\(b\)</span> for
+<span class="arithmatex">\(b_{k1}\)</span>, the term of exposure <span class="arithmatex">\(k\)</span> on detector 1.</p>
+<p>Figure 7 shows what this means for two exposures. Over the 90 exposures of detector 1, <span class="arithmatex">\(b\)</span> scatters by
+0.8 % (NMAD: 1.4826 times the median absolute deviation from the median, equal to
+the standard deviation for Gaussian scatter and robust to outliers), and the same exposure has a similar
+<span class="arithmatex">\(b\)</span> on the other detectors (<a href="../prism_repeats_1042/">repeat spectra</a>): a calibration that is right for one
+exposure is off by about that much, in total flux, for another.</p>
+<div class="marimo-book-output"><img src="../../assets/img/aec38e5f4e2355f65d8b216a69bc5fc87c0c5438bae022d540734449396fcd2f.webp" loading="lazy" decoding="async" width="1600" height="563" /></div>
+
+<p><em>Figure 7. What the exposure flux term measures. Each point is one star in one detector-1 exposure: its band
+flux in that exposure divided by its average over all the exposures where it was seen, minus 1. The stars
+scatter by their noise, but their median is offset from zero; that offset is <span class="arithmatex">\(b\)</span> for this exposure (thick
+line). Left: an exposure with <span class="arithmatex">\(b\)</span> near zero. Right: the exposure with the largest guiding jitter, where all the
+stars are fainter together. Only detector 1 is used here, so <span class="arithmatex">\(b\)</span> differs slightly from the five-detector
+fit of Figure 8.</em></p>
+<h3 id="43-what-the-per-exposure-flux-term-is-not">4.3 What the per-exposure flux term is not<a class="headerlink" href="#43-what-the-per-exposure-flux-term-is-not" title="Permanent link">&para;</a></h3>
+<p>If the image were sharper in some exposures than in others, more or less light would fall inside the ±3-pixel
+box, and all stars of the exposure would change together, like <span class="arithmatex">\(b\)</span>. Figure 8 tests this with the
+aperture fraction of each exposure, and also tests the sky level.</p>
+<div class="marimo-book-output"><img src="../../assets/img/33d5c435baf06ac3f00f14959909d116ac894bec13251b64b5ee11b407fe8d2f.webp" loading="lazy" decoding="async" width="1600" height="597" /></div>
+
+<p><em>Figure 8. Each point is one exposure on detector 1. Left: the exposure flux term <span class="arithmatex">\(b\)</span> against the aperture
+fraction of that exposure (the median over its stars of the box-to-±10-pixel flux ratio, 1.0 to 1.6 µm),
+expressed as the percentage difference from the median over all 90 exposures. The dashed line is what an
+aperture effect would give: a 1 % drop in the aperture fraction makes every star 1 % fainter. Orange circles:
+exposures with a large guiding jitter. Right: <span class="arithmatex">\(b\)</span> against the sky level of the exposure, coloured by observing
+block.</em></p>
+<p>The flux term is not an aperture effect. The aperture fraction changes by only
+0.23 % (NMAD) between exposures and does not follow <span class="arithmatex">\(b\)</span> (correlation
++0.03). Even the exposure with the largest guiding jitter
+(294 mas) has an aperture fraction only
+0.67 % below the median, while its stars are
+2.6 % fainter. <span class="arithmatex">\(b\)</span> does follow the sky level, but only from block to
+block (correlation +0.32 over all exposures, none within a block): blocks with a higher sky
+also have a higher <span class="arithmatex">\(b\)</span>. This points to something that changes between blocks, not to the sky subtraction. We
+leave <span class="arithmatex">\(b\)</span> uncorrected here. The <a href="../prism_ripple_1042/">time-dependent sensitivity page</a> (its Section 7)
+finds that <span class="arithmatex">\(b\)</span> scatters more within blocks in the passes whose pointings spread over several detectors,
+and discusses the missing flat field (Section 5.6) as a possible cause.</p>
+<h2 id="5-sensitivity-shape">5. Sensitivity shape<a class="headerlink" href="#5-sensitivity-shape" title="Permanent link">&para;</a></h2>
+<h3 id="51-how-k-is-measured">5.1 How <span class="arithmatex">\(K\)</span> is measured<a class="headerlink" href="#51-how-k-is-measured" title="Permanent link">&para;</a></h3>
+<p><code>scripts/build_prism_calibration.py</code> takes every spectrum of a training star (with a good IRTF fit, χ²ν &lt; 3),
+divides it by its detector's aperture fraction <span class="arithmatex">\(A_d(\lambda)\)</span> and by its IRTF fit, divides the ratio by its mean
+over 1.0 to 1.6 µm, and takes the median over all training spectra, from all 9 blocks. Figure 9 follows the
+steps for one star.</p>
+<div class="marimo-book-output"><img src="../../assets/img/63634429f05c03d6cb2d9522bb8a1e49d3ad76e258c650d62ef9d28f07d33e8d.webp" loading="lazy" decoding="async" width="1600" height="524" /></div>
+
+<p><em>Figure 9. How <span class="arithmatex">\(K\)</span> is measured. (1) The highest signal-to-noise training spectrum on detector 1, calibrated
+with the pre-flight sensitivity (blue), divided by the aperture fraction (dashed), and its IRTF fit (orange).
+(2) Their ratio, divided by its mean over 1.0 to 1.6 µm (grey band) so that only the shape is left. A single
+ratio is noisy and carries the star's own mismatch to its template. (3) The same ratio for 200 training
+spectra of different stars (thin lines) and the median over all training spectra, which is <span class="arithmatex">\(K\)</span>: the noise
+and the star-to-star template differences average out, the common pattern of the sensitivity remains. The
+training spectra come from all 9 observing blocks, so <span class="arithmatex">\(K\)</span> is an average over the blocks.</em></p>
+<h3 id="52-the-shape-changes-between-observing-blocks">5.2 The shape changes between observing blocks<a class="headerlink" href="#52-the-shape-changes-between-observing-blocks" title="Permanent link">&para;</a></h3>
+<p>Is one curve enough for all exposures? We measure the same curve separately for each observing block of the
+repeat spectra (training and held-out stars of that block's exposures; left panel of Figure 10), and for each
+of the 18 detectors of the reference exposure, the first exposure of block 01001 (right panel).</p>
+<div class="marimo-book-output"><img src="../../assets/img/379bfd6853eafd9a78f323115b132c23205ac6f1800358e582a9e27ad0ac8f5c.webp" loading="lazy" decoding="async" width="1600" height="614" /></div>
+
+<p><em>Figure 10. The shape of the sensitivity error, measured per observing block (left) and per detector in one
+exposure (right). Orange: <span class="arithmatex">\(K\)</span>, the average over all blocks used for the correction. Left: the features stay at
+the same wavelengths, but their depth changes from block to block; the dip at 1.0 µm goes from
+0.937 to 0.986 and the peak at 1.29 µm from
+1.004 to 1.039. Right: the 18 detectors of the reference
+exposure (light blue) agree with each other to 0.6 %, and with the curve of their
+own block measured on other detectors (dark), but not with <span class="arithmatex">\(K\)</span>.</em></p>
+<p>The right panel answers why the detectors of the reference exposure do not scatter around <span class="arithmatex">\(K\)</span>: they belong to
+block 01001, whose pattern is weaker than the average. The shape error is a property of the observing block,
+shared by all detectors, not of the detector. The blocks share many stars, so the change is in the data, not in
+the templates; it does not follow the trace offsets, and its cause is not identified. The same holds for
+detectors never used to measure any curve: on the 13 other detectors of the reference exposure
+(539 spectra), the curve of block 01001 from detectors 1, 7, 9, 16 and 18 reduces the residual from
+1.8 to 0.9 %, while <span class="arithmatex">\(K\)</span> leaves
+1.6 %.</p>
+<h3 id="53-the-empirical-sensitivity-curve">5.3 The empirical sensitivity curve<a class="headerlink" href="#53-the-empirical-sensitivity-curve" title="Permanent link">&para;</a></h3>
+<p>Put together, the calibration of this page amounts to a new sensitivity curve. The pre-flight
+calibration divides the count rate by the sensitivity <span class="arithmatex">\(S(\lambda)\)</span>; ours divides in addition by <span class="arithmatex">\(K(\lambda)\)</span> and
+<span class="arithmatex">\(G\)</span> (the aperture fraction <span class="arithmatex">\(A_d\)</span> is kept apart: it depends on the extraction box, not on the instrument). The
+empirical sensitivity is therefore</p>
+<div class="arithmatex">\[S_\mathrm{emp}(\lambda) = G\,K(\lambda)\,S(\lambda),\]</div>
+<p>for the light within ±10 pixels of the trace. Figure 11 shows it for detector 1, with its uncertainty. The
+uncertainty has two parts:</p>
+<ul>
+<li><strong>statistical</strong>: how well the training stars determine <span class="arithmatex">\(K\)</span>. We redraw the training stars at random with
+  replacement 200 times and recompute <span class="arithmatex">\(K\)</span> each time (a bootstrap, <a href="https://doi.org/10.1214/aos/1176344552">Efron 1979</a>); the scatter of the results is
+  0.07 % (median over 1.0 to 1.6 µm), negligible;</li>
+<li><strong>block to block</strong>: how much the curve of one observing block differs from <span class="arithmatex">\(K\)</span> (Section 5.2), the rms over
+  the 9 blocks of their curve minus <span class="arithmatex">\(K\)</span>: 0.9 % (median over 1.0 to 1.6 µm), up to
+  1.7 % near 1.0 µm. This is the uncertainty of <span class="arithmatex">\(S_\mathrm{emp}\)</span> for any one
+  exposure.</li>
+</ul>
+<div class="marimo-book-output"><img src="../../assets/img/5e3bea1893bce92075067c5d791c25b543985103ee157b3e47e530be4d1e2f5b.webp" loading="lazy" decoding="async" width="1600" height="1048" /></div>
+
+<p><em>Figure 11. Top: the pre-flight sensitivity of detector 1 (grey) and the empirical one (orange), as written in
+the file for the disperser (Section 5.5), with its ERROR column (band); the empirical curve is
+<span class="arithmatex">\(G = 1.152\)</span> times higher overall. Dotted lines: the range where <span class="arithmatex">\(K\)</span> is measured; outside it, <span class="arithmatex">\(K\)</span> is
+held at its edge value and the error includes the whole correction. Bottom: the ratio without the grey
+factor, <span class="arithmatex">\(K\)</span>, with its two uncertainties: statistical (dark band, ±3σ, barely visible) and
+block to block (light band, ±1σ). The departures of <span class="arithmatex">\(K\)</span> from 1 (a dip of 4 %
+near 1.0 µm, a bump of 2 % at 1.29 µm, a drop of
+4 % at 1.7 µm) are two to four times the block-to-block scatter.</em></p>
+<h3 id="54-is-the-empirical-curve-worth-using">5.4 Is the empirical curve worth using?<a class="headerlink" href="#54-is-the-empirical-curve-worth-using" title="Permanent link">&para;</a></h3>
+<p>The test is the hold-out test of Section 1. <span class="arithmatex">\(K\)</span> was measured on the training stars only; we apply it to
+the <strong>held-out stars</strong>, which were never used, and check whether their spectra now match their templates.
+Because the shape changes between blocks, we do this block by block: for each block, the median over its
+held-out spectra of spectrum / template (mean 1 over 1.0 to 1.6 µm), and its rms about 1, which would be 0
+for a perfect calibration. Figure 12 compares, for each block:</p>
+<ul>
+<li>the <strong>pre-flight</strong> sensitivity <span class="arithmatex">\(S\)</span> (grey);</li>
+<li>the <strong>empirical</strong> sensitivity <span class="arithmatex">\(S_\mathrm{emp}\)</span>, i.e. <span class="arithmatex">\(K\)</span> (orange);</li>
+<li>for comparison only, a curve measured on the training stars <strong>of that block only</strong> (blue). This is not a
+  calibration one could apply to a new observation: it is fitted to the same exposures as the spectra it is
+  tested on, so it also absorbs anything particular to them. It shows how stable the pattern is <em>within</em> a
+  block.</li>
+</ul>
+<div class="marimo-book-output"><img src="../../assets/img/4f3f2423441bbd56534b2677ffb4dce85bbced5260f06cdfa5a40e4c9ef0a073.webp" loading="lazy" decoding="async" width="1600" height="716" /></div>
+
+<p><em>Figure 12. Cross-validation, block by block: how far the held-out spectra of each block are from their
+templates (rms about 1 of their median spectrum/template ratio, 0.85 to 1.72 µm), with the pre-flight
+sensitivity (grey), the empirical sensitivity (orange) and a curve measured in the same block (blue). Lower is
+better. The numbers are in Table 1.</em></p>
+<p>The empirical sensitivity is better than the pre-flight one in 8 of the 9 blocks: the residual drops from
+2.5 % to 1.0 % (median over the blocks). It does not
+reach zero, because <span class="arithmatex">\(K\)</span> has the average depth of the pattern and each block its own: about 1 % is left, as the
+block-to-block uncertainty of Figure 11 predicts. In block 06003, whose pattern is the
+weakest, <span class="arithmatex">\(K\)</span> over-corrects and the residual goes up.</p>
+<p>The blue points are close to an overfit, because their curve is measured on the same exposures. What they do show
+is that the pattern is reproducible within a block: other stars of the same exposures give the same curve to
+0.35 %. So the block-to-block differences are real changes of the instrument
+response or of the data, not noise in the curves.</p>
+<p>The improvement does not depend on the block having been used to
+measure <span class="arithmatex">\(K\)</span>: measured without it, <span class="arithmatex">\(K\)</span> leaves 1.2 % instead of
+1.0 %, so a new observation can expect about the same.</p>
+<p>Figure 13 shows what this means for individual spectra: four held-out stars, before and after the correction.</p>
+<div class="marimo-book-output"><img src="../../assets/img/01ed03e55d2f947d6e04c7a4a3a341151e82a2ad9e88cc8965a19e891e6b097a.webp" loading="lazy" decoding="async" width="1600" height="693" /></div>
+
+<p><em>Figure 13. Four held-out spectra (stars never used to derive the calibration) of different temperature,
+chosen by rule: the highest-S/N F star, K star and late M dwarf (M4 to M6) with a good fit outside block 06003,
+and the highest-S/N star of block 06003, where the correction over-corrects on average. Top: the original
+extraction (pre-flight calibration, grey), the corrected spectrum (orange) and the IRTF template fitted to it
+(black), all divided by the median of the fit. Bottom: each spectrum divided by its own IRTF fit, normalised
+over 1.0 to 1.6 µm; thin: per pixel, thick: median in 0.03 µm bins. The original and corrected spectra are
+fitted separately, so their best templates can differ. χ²ν of the fits, original → corrected: F8 0.87 → 0.61; K2 1.15 → 1.23; M4.5 0.82 → 0.73; M1.5 1.13 → 0.65.</em></p>
+<p>In the top row the corrected spectra lie about 6 % below the original extractions: the
+aperture correction raises the flux by ~7 %, the grey factor lowers it by 13 %.
+In shape, the binned rms of spectrum/fit goes from 2.5, 2.7, 2.5, 2.9 % to 1.8, 2.7, 2.3, 2.1 % (same order as
+the columns). Below 1.05 µm the spectra of the F star and of both M dwarfs move towards their templates; beyond
+1.6 µm the drop of the F star is removed, while for the M dwarfs the correction slightly overshoots. The K star
+does not change.</p>
+<p>But one spectrum keeps 2 to 3 % of structure that is not the sensitivity: the difference between the star and
+its best template (for example the peak at 1.37 µm in the M dwarfs, at the edge of the water band, or the K
+star's dip at 1.35 µm), plus noise. It is as large as the pattern we remove, so star by star the correction is
+modest; it shows clearly in the median over many stars (Figures 9 and 12), where these differences average
+out. At this level, the star of block 06003 shows no over-correction: its own template mismatch hides the
+~1 % block effect.</p>
+<div class="admonition note">
+<p class="admonition-title">Conclusions on the sensitivity curve</p>
+<ol>
+<li><strong>A new curve can be derived</strong>: <span class="arithmatex">\(S_\mathrm{emp} = G\,K\,S\)</span>, with <span class="arithmatex">\(G = 1.152\)</span>, for each detector,
+   written for the disperser in <code>products/roman_disperser/sensitivities-prism-empirical-1042/</code> (Section 5.5).
+   It is 15 % higher overall and differs in shape by up to 4 %.</li>
+<li><strong>Its uncertainty is set by the blocks, not by the number of stars</strong>: 0.9 % (up to
+   1.7 %) for any one exposure, against 0.07 % statistical.</li>
+<li><strong>It is worth using</strong>: on stars not used to derive it, it reduces the shape error from
+   2.5 to 1.0 %, in all blocks but one.</li>
+<li><strong>For one spectrum the gain is modest</strong>: the difference between a star and its best template (2 to 3 %)
+   is as large as the correction (Figure 13). The calibration matters most for averages over many stars and
+   for the flux scale.</li>
+<li><strong>About 1 % is left, and it changes from block to block.</strong> Its cause is not known (Section 5.6); until it
+   is, this is the accuracy to expect for the shape of a prism spectrum.</li>
+</ol>
+</div>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>training spectra</th>
+<th>held-out spectra</th>
+<th>pre-flight <span class="arithmatex">\(S\)</span></th>
+<th>empirical <span class="arithmatex">\(S_\mathrm{emp}\)</span></th>
+<th>curve of the same block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01001</td>
+<td>1150</td>
+<td>1192</td>
+<td>2.00</td>
+<td>0.95</td>
+<td>0.23</td>
+</tr>
+<tr>
+<td>01002</td>
+<td>260</td>
+<td>279</td>
+<td>2.38</td>
+<td>0.85</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>02001</td>
+<td>556</td>
+<td>591</td>
+<td>2.88</td>
+<td>1.02</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>02002</td>
+<td>166</td>
+<td>189</td>
+<td>2.89</td>
+<td>1.02</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>03002</td>
+<td>166</td>
+<td>189</td>
+<td>2.83</td>
+<td>1.02</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>04002</td>
+<td>168</td>
+<td>193</td>
+<td>2.70</td>
+<td>1.19</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>05001</td>
+<td>555</td>
+<td>550</td>
+<td>2.42</td>
+<td>1.56</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>05002</td>
+<td>198</td>
+<td>195</td>
+<td>2.48</td>
+<td>1.42</td>
+<td>0.44</td>
+</tr>
+<tr>
+<td>06003</td>
+<td>200</td>
+<td>187</td>
+<td>1.26</td>
+<td>1.56</td>
+<td>0.36</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Cross-validation block by block: residual (%) of the median ratio of each block's held-out spectra to their templates, rms about 1 over 0.85 to 1.72 µm, after the aperture correction and the shape correction listed.</em></p>
+<h3 id="55-the-sensitivity-files-for-the-disperser">5.5 The sensitivity files for the disperser<a class="headerlink" href="#55-the-sensitivity-files-for-the-disperser" title="Permanent link">&para;</a></h3>
+<p><code>scripts/build_prism_sensitivity_empirical.py</code> writes one file per detector,
+<code>products/roman_disperser/sensitivities-prism-empirical-1042/SCA&lt;n&gt;_prism_sens_emp1042.fits</code>, in the layout of
+the pre-flight files the disperser reads (release <code>sensitivities-prism-v1</code> of <code>roman_disperser_data</code>,
+<a href="https://github.com/roman-grs-pit/roman_disperser_data/releases/tag/sensitivities-prism-v1">Roman GRS PIT 2026a</a>): one binary table with <code>WAVELENGTH</code>, <code>SENSITIVITY</code> and <code>ERROR</code>, on the same
+wavelength grid. The pre-flight files carry no unit keywords; we read them, as our code does
+(<code>roman_hack.prism.load_sensitivity</code>), with <code>WAVELENGTH</code> in Å and <code>SENSITIVITY</code> and <code>ERROR</code> in
+(e⁻ s⁻¹ Å⁻¹) / (erg s⁻¹ cm⁻² Å⁻¹) = e⁻ cm² erg⁻¹, and our files state these units in their column headers. <code>SENSITIVITY</code> is
+<span class="arithmatex">\(S\)</span> as defined in Section 1: a detector row collects <span class="arithmatex">\(S\,f_\lambda\,|\mathrm{d}\lambda/\mathrm{d}y|\)</span>
+electrons per second, so a simulation multiplies a model <span class="arithmatex">\(f_\lambda\)</span> by <span class="arithmatex">\(S\)</span> and the dispersion to predict
+counts, and an extraction divides by them to recover <span class="arithmatex">\(f_\lambda\)</span>. <code>ERROR</code> is zero in every row of the
+pre-flight files; in ours it holds our 1σ uncertainty of <span class="arithmatex">\(K\)</span>, the bootstrap and block-to-block scatters
+combined in quadrature, times <span class="arithmatex">\(G\,S\)</span>. These files are version 1 of the calibration, kept for checks: the
+folder has no <code>sensitivity_map.yaml</code>, so <code>roman_disperser</code> does not read it as it is. For use, take version 2
+from <a href="../../products/">calibration products</a>, whose folders the disperser reads directly.</p>
+<p><strong>Downloads:</strong> <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA1_prism_sens_emp1042.fits">detector 1</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA2_prism_sens_emp1042.fits">detector 2</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA3_prism_sens_emp1042.fits">detector 3</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA4_prism_sens_emp1042.fits">detector 4</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA5_prism_sens_emp1042.fits">detector 5</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA6_prism_sens_emp1042.fits">detector 6</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA7_prism_sens_emp1042.fits">detector 7</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA8_prism_sens_emp1042.fits">detector 8</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA9_prism_sens_emp1042.fits">detector 9</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA10_prism_sens_emp1042.fits">detector 10</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA11_prism_sens_emp1042.fits">detector 11</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA12_prism_sens_emp1042.fits">detector 12</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA13_prism_sens_emp1042.fits">detector 13</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA14_prism_sens_emp1042.fits">detector 14</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA15_prism_sens_emp1042.fits">detector 15</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA16_prism_sens_emp1042.fits">detector 16</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA17_prism_sens_emp1042.fits">detector 17</a>, <a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/SCA18_prism_sens_emp1042.fits">detector 18</a>, or all 18 in one archive,
+<a href="../../data/roman_disperser/sensitivities-prism-empirical-1042/sensitivities-prism-empirical-1042.tar.gz"><code>sensitivities-prism-empirical-1042.tar.gz</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SENSITIVITY</code></td>
+<td><span class="arithmatex">\(G\,K(\lambda)\,S(\lambda)\)</span>, with <span class="arithmatex">\(G = 1.152\)</span> and the pre-flight <span class="arithmatex">\(S\)</span> of the detector</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td><span class="arithmatex">\(G\,S\,\sigma_K\)</span>: statistical and block-to-block uncertainty of <span class="arithmatex">\(K\)</span> combined (the pre-flight files have zero)</td>
+</tr>
+</tbody>
+</table>
+<p>Caveats, also in the FITS headers:</p>
+<ul>
+<li><span class="arithmatex">\(K\)</span> is measured from 0.85 to 1.72 µm (keywords <code>KMIN_UM</code>, <code>KMAX_UM</code>). Outside, it is held at its edge value
+  and <code>ERROR</code> includes the whole correction <span class="arithmatex">\(|K_\mathrm{edge} - 1|\)</span>.</li>
+<li>The curve refers to the light within ±10 pixels of the trace. For a simulation of the total light it is a
+  slight underestimate (by the unmeasured light beyond 10 pixels, Section 3).</li>
+<li>It does not include the aperture fraction <span class="arithmatex">\(A_d\)</span> of the ±3-pixel extraction box: an extraction with that box
+  still needs it (<code>roman_hack.calibration.EmpiricalCalibration</code>).</li>
+<li><span class="arithmatex">\(G\)</span> and <span class="arithmatex">\(K\)</span> are the same for all detectors; the detector-to-detector flux offsets of Figure 6 (a few
+  hundredths of a magnitude) are not corrected.</li>
+<li>The block-to-block changes of the shape are not modelled; they are what <code>ERROR</code> mostly describes. They are
+  a drifting ripple, and files with the ripple of each detector and observing block applied are on the
+  <a href="../prism_ripple_1042/">time-dependent sensitivity</a> page (Section 6.3); these time-averaged files stay the
+  reference.</li>
+</ul>
+<h3 id="56-what-changes-between-blocks">5.6 What changes between blocks?<a class="headerlink" href="#56-what-changes-between-blocks" title="Permanent link">&para;</a></h3>
+<p>The shape changes between blocks, but not because of the data processing: the calibration reference files
+used by the pipeline (dark, gain, linearity, photometry, mask, saturation, read noise) are the same in all blocks. The
+flat field, which divides out the differences in sensitivity between pixels and across the detector, is not
+applied to spectroscopic data by the Roman exposure pipeline (<a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">STScI 2026d</a>); the Level 2 files record
+the step as skipped. The source gives no reason; ours is that in a slitless image the wavelength a pixel
+receives depends on the position of each source, so an imaging flat does not apply as it stands. The
+pattern is also the same for bright and faint stars and for all detectors (Section 5.2), which argues
+against two other explanations:</p>
+<ul>
+<li><strong>a contaminating bright object</strong> would affect the stars near it or along its trace, not every star of
+  every detector in the same way;</li>
+<li><strong>a background or stray-light spectrum</strong> left in the data would add the same counts to every star, and so
+  change faint stars much more than bright ones.</li>
+</ul>
+<p>What remains is a change of the multiplicative response of the whole focal plane (throughput or detector
+response), or something common to all spectra of an exposure that we have not identified. Figure 14 compares
+the depth of the pattern in each block with what we know of the observations.</p>
+<p>The page <a href="../prism_ripple_1042/">Time-dependent prism sensitivity</a> takes this further: the difference
+between blocks is a ripple, sinusoidal in <span class="arithmatex">\(1/\lambda\)</span>, whose phase drifts steadily with time at a rate that
+differs between detectors and is reset by the WFI dryout of 20 November 2026. Dryouts warm several telescope
+components to remove "a fraction of the ice from the WFI instrument enclosure" (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a>). This
+is the signature of the thin ice film that STScI reports on all WFI detectors during commissioning
+(<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">STScI 2026b</a>), which program 1042 (<a href="https://www.stsci.edu/roman-program-info/program/?program=1042">STScI 2026a</a>) was designed to monitor. Light reflected
+at the top and at the bottom of a thin film interferes (<a href="https://doi.org/10.1017/CBO9781139644181">Born &amp; Wolf 1999, Section 1.6</a>), and the
+fringes move as the film grows (<a href="../prism_ripple_1042/">time-dependent sensitivity, Section 2</a>).
+Interpolated in time within one ice-accumulation period, the ripple predicts the shape of a block to about
+0.5 %, against 1.0 % with <span class="arithmatex">\(K\)</span>.</p>
+<div class="marimo-book-output"><img src="../../assets/img/a136bbdd0a1e2f98a2d1112cdebacb4dee5fc906aaca29171f6922f157b6fd29.webp" loading="lazy" decoding="async" width="1600" height="563" /></div>
+
+<p><em>Figure 14. Depth of the sensitivity pattern in each observing block against date (left) and sky level
+(right), coloured by roll. The depth is the factor by which <span class="arithmatex">\(K - 1\)</span> must be multiplied to best match the
+block's curve: 1 is the average, 0 no pattern.</em></p>
+<p>The depth ranges from 0.40 to 1.39. It rises over the first two
+weeks, falls at the change of roll and is lowest in the last block, 38 days after the first. Its correlation
+with date is -0.61, with roll +0.77 and with sky level
++0.13, from 9 blocks only. The angle between the pointing and the Sun is
+88.0° to 88.4° in all blocks, so it cannot be tested here.</p>
+<p>A depth alone does not describe the blocks either: scaling <span class="arithmatex">\(K\)</span> removes only 2 to 43 % of
+the difference between a block's curve and <span class="arithmatex">\(K\)</span>, so the shape of the pattern changes too.</p>
+<p><strong>So these data cannot predict the pattern from time, roll, Sun angle or sky level.</strong> We cannot
+assume a time-dependent <span class="arithmatex">\(K\)</span>: 9 blocks, with roll and date partly tied together, are not enough to separate
+them. That needs telemetry (detector and optics temperatures), which is not in the Level 2 files, or a
+program that repeats one field over a longer time. This is the open question of the page.</p>
+<h2 id="6-what-is-calibrated-and-what-is-open">6. What is calibrated, and what is open<a class="headerlink" href="#6-what-is-calibrated-and-what-is-open" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Status</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aperture fraction <span class="arithmatex">\(A_d(\lambda)\)</span></td>
+<td>measured per detector, stable between exposures</td>
+<td>0.23 % between exposures</td>
+</tr>
+<tr>
+<td>Grey factor <span class="arithmatex">\(G\)</span></td>
+<td>measured on the training stars</td>
+<td>-0.001 mag on held-out stars</td>
+</tr>
+<tr>
+<td>Shape <span class="arithmatex">\(K(\lambda)\)</span>, one curve</td>
+<td>measured on all blocks</td>
+<td>1.0 % rms left per block</td>
+</tr>
+<tr>
+<td>Empirical sensitivity <span class="arithmatex">\(S_\mathrm{emp} = G\,K\,S\)</span></td>
+<td>file per detector, for the disperser</td>
+<td>ERROR column: 0.9 % typical</td>
+</tr>
+<tr>
+<td>Exposure flux term <span class="arithmatex">\(b\)</span></td>
+<td>measured, not corrected; follows the pointing pattern, possibly the missing flat field (<a href="../prism_ripple_1042/">ripple page, Section 7</a>)</td>
+<td>0.8 % NMAD between exposures</td>
+</tr>
+<tr>
+<td>Block-to-block shape change</td>
+<td>measured, not corrected; cause unknown</td>
+<td>dip depth 0.937 to 0.986</td>
+</tr>
+</tbody>
+</table>
+<p>Also not covered: the light beyond ±10 pixels (part of <span class="arithmatex">\(G\)</span>) and the wavelengths outside 0.85 to 1.72 µm.
+Assumed: the IRTF templates are right on average; the three libraries agree on the residual
+(<a href="../prism_spectra_1042/">prism spectra page</a>), but an error common to all of them would end up in <span class="arithmatex">\(K\)</span>.</p>
+<h2 id="7-how-to-reproduce">7. How to reproduce<a class="headerlink" href="#7-how-to-reproduce" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_aperture.py<span class="w">      </span><span class="c1"># curve of growth, 107 files, about 10 min</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_calibration.py<span class="w">   </span><span class="c1"># calibration and tests, a few minutes</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/build_prism_sensitivity_empirical.py<span class="w">   </span><span class="c1"># sensitivity files for the disperser</span>
+</span></code></pre></div>
+<p>The first two need the products of <code>scripts/build_prism_spectra.py</code> and <code>scripts/build_prism_repeats.py</code>. The outputs
+are deterministic.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Allard, F., Homeier, D. &amp; Freytag, B. 2012, Phil. Trans. R. Soc. A 370, 2765, BT-Settl model atmospheres (<a href="https://doi.org/10.1098/rsta.2011.0269">doi.org</a>)<ul>
+<li>Bohlin, R. C., Gordon, K. D. &amp; Tremblay, P.-E. 2014, PASP 126, 711, techniques and review of absolute flux calibration from the ultraviolet to the mid-infrared (<a href="https://doi.org/10.1086/677655">doi.org</a>)</li>
+<li>Born, M. &amp; Wolf, E. 1999, <em>Principles of Optics</em>, 7th ed., Cambridge University Press (<a href="https://doi.org/10.1017/CBO9781139644181">doi.org</a>)</li>
+<li>Efron, B. 1979, Ann. Stat. 7, 1, bootstrap methods: another look at the jackknife (<a href="https://doi.org/10.1214/aos/1176344552">doi.org</a>)</li>
+<li>Hastie, T., Tibshirani, R. &amp; Friedman, J. 2009, <em>The Elements of Statistical Learning</em>, 2nd ed., Springer (<a href="https://doi.org/10.1007/978-0-387-84858-7">doi.org</a>)</li>
+<li>Pickles, A. J. 1998, PASP 110, 863, a stellar spectral flux library (<a href="https://doi.org/10.1086/316197">doi.org</a>)</li>
+<li>Rayner, J. T., Cushing, M. C. &amp; Vacca, W. D. 2009, ApJS 185, 289, the IRTF spectral library (<a href="https://doi.org/10.1088/0067-0049/185/2/289">doi.org</a>)</li>
+<li>Roman GRS PIT 2026, <code>roman_disperser_data</code> release <code>sensitivities-prism-v1</code>, <em>Prism sensitivity curves v1</em>, per-detector P127 prism sensitivity curves from the SSC prism configuration delivery (<a href="https://github.com/roman-grs-pit/roman_disperser_data/releases/tag/sensitivities-prism-v1">github.com</a>)</li>
+<li>STScI 2026a, Roman program 1042, <em>CAR-192 Ice Characterization – Trending WSM (Prism)</em>, program page; program description: <a href="https://www.stsci.edu/roman-program-info/download/roman/pdf/1042/">PDF</a> (<a href="https://www.stsci.edu/roman-program-info/program/?program=1042">stsci.edu</a>)</li>
+<li>STScI 2026b, <em>Commissioning Data Considerations</em>, Roman documentation (RDox), 8 December 2026, section "Ice Accumulation and Characterization" (<a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026c, <em>Roman Calibration Reference Data System (CRDS)</em>, web service (<a href="https://roman-crds.stsci.edu/">roman-crds.stsci.edu</a>)</li>
+<li>STScI 2026d, <em>Exposure Pipeline</em>, Roman documentation (RDox), Roman WFI data pipelines (<a href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">roman-docs.stsci.edu</a>)</li>
+<li>STScI 2026e, <em>WFI Quick Reference</em>, Roman documentation (RDox) (<a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-quick-reference">roman-docs.stsci.edu</a>)</li>
+<li>Spergel, D., et al. 2015, <em>Wide-Field InfrarRed Survey Telescope-Astrophysics Focused Telescope Assets WFIRST-AFTA 2015 Report</em>, arXiv:1503.03757 (<a href="https://arxiv.org/abs/1503.03757">arxiv.org</a>)</li>
+<li>Stetson, P. B. 1990, PASP 102, 932, on the growth-curve method for calibrating stellar photometry with CCDs (<a href="https://doi.org/10.1086/132719">doi.org</a>)</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../prism_repeats_1042/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repeat prism spectra across exposures">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Repeat prism spectra across exposures
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../prism_ripple_1042/" class="md-footer__link md-footer__link--next" aria-label="Next: Time-dependent prism sensitivity">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Time-dependent prism sensitivity
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Made with <a href="https://marimobook.org" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true" style="vertical-align:-0.18em;margin-right:0.35em"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M30 35 L49 52 L49 67 Q39.5 67 30 59 Z" fill="currentColor"></path><path d="M70 35 L51 52 L51 67 Q60.5 67 70 59 Z" fill="currentColor"></path></svg>Marimo-Book</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "toc.follow", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/mathjax.js?v=0.1.48"></script>
+      
+        <script src="../../javascripts/marimo_book.js?v=0.1.48" defer></script>
+      
+    
+  </body>
+</html>
